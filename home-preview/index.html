@@ -48,15 +48,28 @@
   .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold-grad); }
   .hero .wrap { position: relative; z-index: 1; }
   .hero h1 { margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 700; }
-  .hero h1 .logo { width: min(560px, 82vw, 54vh); height: auto; aspect-ratio: 1 / 1; margin: 0 auto; filter: drop-shadow(0 0 60px rgba(201,162,74,.38)); }
-  .hero h1 .tag { display: block; margin: -26px auto 0; max-width: 1000px; font-size: clamp(22px, 2.9vw, 40px); line-height: 1.15; letter-spacing: .02em; }
+  .hero h1 .logo { width: min(540px, 82vw); height: auto; aspect-ratio: 1 / 1; margin: 0 auto; filter: drop-shadow(0 0 60px rgba(201,162,74,.38)); }
+  .hero h1 .tag { display: block; margin: 40px auto 0; max-width: 1000px; font-size: clamp(22px, 2.9vw, 40px); line-height: 1.15; letter-spacing: .02em; }
   .hero h1 .tag em { font-style: normal; display: block; font-size: .56em; letter-spacing: .12em; text-transform: uppercase; margin-top: 16px; color: var(--gold-hi); -webkit-text-fill-color: var(--gold-hi); }
-  .hero .lede { font-size: clamp(17px, 1.9vw, 20px); color: #D9D2C3; margin: 22px auto 0; max-width: 720px; }
+  .hero .lede { font-size: clamp(17px, 1.9vw, 20px); color: #D9D2C3; margin: 24px auto 0; max-width: 720px; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 18px 26px; justify-content: center; align-items: center; margin-top: 28px; }
   .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; padding: 17px 34px; border-radius: 999px; background: var(--gold-grad); color: #1A140A; box-shadow: 0 10px 34px rgba(201,162,74,.28); transition: transform .2s, box-shadow .2s; }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(201,162,74,.42); }
   .link-sec { text-decoration: none; font-size: 15px; letter-spacing: .12em; color: var(--gold-hi); font-weight: 600; border-bottom: 1px solid var(--gold-lo); padding-bottom: 3px; transition: border-color .2s; }
   .link-sec:hover { border-bottom-color: var(--gold-hi); }
+
+  .stores { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .store { display: inline-flex; align-items: center; gap: 12px; text-align: left; padding: 11px 22px 11px 16px; border-radius: 14px; background: #000; border: 1px solid var(--gold); color: var(--gold-hi); min-width: 208px; }
+  .store svg { width: 28px; height: 28px; flex: none; }
+  .store small { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); line-height: 1.3; }
+  .store b { display: block; font-size: 19px; font-weight: 600; line-height: 1.2; color: var(--text-light); }
+  .hero .stores { margin-top: 40px; }
+  .hero .stores-note { margin: 14px 0 0; font-size: 13px; letter-spacing: .06em; color: var(--muted-light); }
+  .support { text-align: center; }
+  .support .stores { margin: 30px 0 0; }
+  .support .mail { display: inline-block; margin-top: 8px; font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(24px, 3.6vw, 38px); letter-spacing: .02em; text-decoration: none; }
+  .support .mail:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
+  .support p { margin: 0 auto; max-width: 600px; color: #D9D2C3; }
 
   /* sections */
   section { padding: 104px 0; }
@@ -70,7 +83,10 @@
   .ivory .sec-head p { color: var(--muted-dark); }
 
   /* app suite */
-  .kit-label { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; }
+  .groupnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -24px 0 56px; }
+  .groupnav a { text-decoration: none; font-size: 13px; letter-spacing: .08em; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--gold-hi); transition: border-color .2s, background .2s; }
+  .groupnav a:hover { border-color: var(--gold); background: rgba(201,162,74,.10); }
+  .kit-label { scroll-margin-top: 90px; display: flex; align-items: center; gap: 16px; margin: 0 0 24px; }
   .kit-label span { font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font-weight: 600; white-space: nowrap; }
   .kit-label i { flex: 1; height: 1px; background: var(--line); }
   .kit-label.second { margin-top: 64px; }
@@ -152,7 +168,7 @@
     nav.main { gap: 16px; }
     nav.main a { font-size: 11.5px; letter-spacing: .1em; }
     .hero { padding: 36px 0 72px; }
-    .hero h1 .tag { margin-top: -6px; }
+    .hero h1 .tag { margin-top: 28px; }
     .btn { padding: 16px 26px; }
     footer .cols { grid-template-columns: 1fr; }
   }
@@ -169,7 +185,7 @@
       <a href="#apps">Apps</a>
       <a href="#standard">Philosophy</a>
       <a href="#about">About</a>
-      <a href="mailto:ProfessorJohnTrevino@gmail.com?subject=TREVINIUM%20Support">Support</a>
+      <a href="#support">Support</a>
     </nav>
   </div>
 </header>
@@ -187,6 +203,11 @@
       <a class="btn" href="#apps">Explore All Apps</a>
       <a class="link-sec" href="https://johntrevinomfa.com/" target="_blank" rel="noopener">Meet the Founder &rarr;</a>
     </div>
+    <div class="stores" aria-label="Where the apps are coming">
+        <span class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.2 9.6a5.8 5.8 0 0 1 11.6 0H6.2z"/><path d="M8.4 4.6 7.2 2.7M15.6 4.6l1.2-1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.6" cy="7.3" r=".95" fill="#0B0B0C"/><circle cx="14.4" cy="7.3" r=".95" fill="#0B0B0C"/><rect x="6.2" y="10.6" width="11.6" height="7.2" rx="1.6" fill="currentColor"/><rect x="3" y="10.6" width="2.2" height="6" rx="1.1" fill="currentColor"/><rect x="18.8" y="10.6" width="2.2" height="6" rx="1.1" fill="currentColor"/><rect x="8.6" y="18.4" width="2.2" height="3.4" rx="1.1" fill="currentColor"/><rect x="13.2" y="18.4" width="2.2" height="3.4" rx="1.1" fill="currentColor"/></svg><span><small>Coming to</small><b>Google Play</b></span></span>
+        <span class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming to the</small><b>App Store</b></span></span>
+      </div>
+    <p class="stores-note">Mobile apps are not released yet. Platforms vary by app.</p>
   </div>
 </section>
 
@@ -198,7 +219,13 @@
       <p>Professional tools for filmmakers, students and everyday creators. Every one runs on your own device.</p>
     </div>
 
-    <div class="kit-label reveal"><span>Filmmaking &amp; Storytelling</span><i></i></div>
+    <nav class="groupnav reveal" aria-label="App groups">
+      <a href="#filmmaking">Filmmaking &amp; Storytelling</a>
+      <a href="#utilities">Smart Utilities</a>
+      <a href="#games">Educational Filmmaking Games</a>
+    </nav>
+
+    <div class="kit-label reveal" id="filmmaking"><span>Filmmaking &amp; Storytelling</span><i></i></div>
     <div class="grid two-up reveal">
         <a class="card" href="/TreviniumProfessionalEditor/" aria-label="Trevinium Studio: learn more">
           <div class="card-top"><span class="picon"><img src="/TreviniumProfessionalEditor/images/studio-mark.webp" alt=""></span><div><h3>Trevinium Studio</h3></div></div>
@@ -218,22 +245,16 @@
           <div class="badges"><span class="plat">Windows</span><span class="plat">Mac</span></div>
           <div class="card-foot"><span class="status">Feb 14, 2027</span><span class="go">Learn More &rarr;</span></div>
         </a>
-        <a class="card" href="/CutMaster/" aria-label="The Cut Master: learn more">
-          <div class="card-top"><span class="picon"><img src="/CutMaster/assets/icon.png" alt=""></span><div><h3>The Cut Master</h3></div></div>
-          <p class="hook">The scene is shot. The cut is yours.</p>
-          <div class="badges"><span class="plat">iPhone</span><span class="plat">Android</span></div>
-          <div class="card-foot"><span class="status">Apr 1, 2027</span><span class="go">Learn More &rarr;</span></div>
-        </a>
-    </div>
-
-    <div class="kit-label second reveal"><span>Smart Utilities</span><i></i></div>
-    <div class="grid two reveal">
         <a class="card lead" href="/TreviniumAudioRecorder/" aria-label="TREVINIUM Audio Recorder: learn more">
           <div class="card-top"><span class="picon"><img src="/images/player/logo-320.webp" alt=""></span><div><h3>TREVINIUM Audio Recorder</h3></div></div>
           <p class="hook">Turn your AirPods into a timecode-synced wireless lav mic.</p>
           <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
           <div class="card-foot"><span class="status">January 2027</span><span class="go">Learn More &rarr;</span></div>
         </a>
+    </div>
+
+    <div class="kit-label second reveal" id="utilities"><span>Smart Utilities</span><i></i></div>
+    <div class="grid two-up reveal">
         <a class="card" href="/TreviniumVision/" aria-label="Trevinium Vision: learn more">
           <div class="card-top"><span class="picon"><img src="/TreviniumVision/images/trevinium-mark.webp" alt=""></span><div><h3>Trevinium Vision</h3></div></div>
           <p class="hook">See the invisible. Twelve detectors, one app.</p>
@@ -245,6 +266,16 @@
           <p class="hook">If you can see it or hear it, you can copy it.</p>
           <div class="badges"><span class="plat">Android</span></div>
           <div class="card-foot"><span class="status">Coming soon</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+    </div>
+
+    <div class="kit-label second reveal" id="games"><span>Educational Filmmaking Games</span><i></i></div>
+    <div class="grid two-up reveal">
+        <a class="card" href="/CutMaster/" aria-label="The Cut Master: learn more">
+          <div class="card-top"><span class="picon"><img src="/CutMaster/assets/icon.png" alt=""></span><div><h3>The Cut Master</h3></div></div>
+          <p class="hook">An educational filmmaking game: cut the scene, then see how you score against the director's cut.</p>
+          <div class="badges"><span class="plat">iPhone</span><span class="plat">Android</span></div>
+          <div class="card-foot"><span class="status">Apr 1, 2027</span><span class="go">Learn More &rarr;</span></div>
         </a>
     </div>
   </div>
@@ -306,6 +337,18 @@
     </div>
   </div>
 </section>
+<section class="ink support" id="support" aria-labelledby="support-title" style="padding-top:88px;padding-bottom:88px">
+  <div class="wrap reveal">
+    <span class="eyebrow">Support</span>
+    <h2 id="support-title" style="font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(32px,4.2vw,48px);line-height:1.1;margin:14px 0 14px">Need a <span class="gold-text">hand?</span></h2>
+    <p>Questions about an app, a release or your privacy? Write to us.</p>
+    <a class="mail gold-text" href="mailto:support@trevinium.com?subject=TREVINIUM%20Support">support@trevinium.com</a>
+    <div class="stores" aria-label="Where the apps are coming">
+        <span class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.2 9.6a5.8 5.8 0 0 1 11.6 0H6.2z"/><path d="M8.4 4.6 7.2 2.7M15.6 4.6l1.2-1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.6" cy="7.3" r=".95" fill="#0B0B0C"/><circle cx="14.4" cy="7.3" r=".95" fill="#0B0B0C"/><rect x="6.2" y="10.6" width="11.6" height="7.2" rx="1.6" fill="currentColor"/><rect x="3" y="10.6" width="2.2" height="6" rx="1.1" fill="currentColor"/><rect x="18.8" y="10.6" width="2.2" height="6" rx="1.1" fill="currentColor"/><rect x="8.6" y="18.4" width="2.2" height="3.4" rx="1.1" fill="currentColor"/><rect x="13.2" y="18.4" width="2.2" height="3.4" rx="1.1" fill="currentColor"/></svg><span><small>Coming to</small><b>Google Play</b></span></span>
+        <span class="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Coming to the</small><b>App Store</b></span></span>
+      </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -318,25 +361,25 @@
       <div>
         <h4>Apps</h4>
         <ul>
-          <li><a href="/TreviniumAudioRecorder/">TREVINIUM Audio Recorder</a></li>
           <li><a href="/TreviniumProfessionalEditor/">Trevinium Studio</a></li>
           <li><a href="/TreviniumLens/">Trevinium Lens</a></li>
           <li><a href="/ConsciousScreenplay/">Conscious Screenplay</a></li>
-          <li><a href="/CutMaster/">The Cut Master</a></li>
+          <li><a href="/TreviniumAudioRecorder/">TREVINIUM Audio Recorder</a></li>
           <li><a href="/TreviniumVision/">Trevinium Vision</a></li>
           <li><a href="/ScreenAndVideoToText/">Screen and Video to Text</a></li>
+          <li><a href="/CutMaster/">The Cut Master</a></li>
         </ul>
       </div>
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="mailto:ProfessorJohnTrevino@gmail.com?subject=TREVINIUM%20Support">Contact &amp; Support</a></li>
+          <li><a href="mailto:support@trevinium.com?subject=TREVINIUM%20Support">Contact &amp; Support</a></li>
           <li><a href="/home-preview/privacy/">Privacy Policy</a></li>
           <li><a href="https://johntrevinomfa.com/" target="_blank" rel="noopener">John Treviño, MFA</a></li>
         </ul>
       </div>
     </div>
-    <div class="legal"><span>&copy; 2026 TREVINIUM. All rights reserved.</span><span>Support: <a href="mailto:ProfessorJohnTrevino@gmail.com">ProfessorJohnTrevino@gmail.com</a></span></div>
+    <div class="legal"><span>&copy; 2026 TREVINIUM. All rights reserved. Mobile apps coming to Google Play and the App Store.</span><span>Support: <a href="mailto:support@trevinium.com">support@trevinium.com</a></span></div>
   </div>
 </footer>
 
