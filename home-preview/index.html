@@ -71,6 +71,9 @@
   .support .mail:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
   .support p { margin: 0 auto; max-width: 600px; color: #D9D2C3; }
 
+  .flagship { position: relative; }
+  .flagship::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold-grad); }
+
   /* sections */
   section { padding: 104px 0; }
   .dark { background: var(--black); }
@@ -86,7 +89,7 @@
   .groupnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -24px 0 56px; }
   .groupnav a { text-decoration: none; font-size: 13px; letter-spacing: .08em; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--gold-hi); transition: border-color .2s, background .2s; }
   .groupnav a:hover { border-color: var(--gold); background: rgba(201,162,74,.10); }
-  .kit-label { scroll-margin-top: 90px; display: flex; align-items: center; gap: 16px; margin: 0 0 24px; }
+  .kit-label { scroll-margin-top: 8px; display: flex; align-items: center; gap: 16px; margin: 0 0 24px; }
   .kit-label span { font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font-weight: 600; white-space: nowrap; }
   .kit-label i { flex: 1; height: 1px; background: var(--line); }
   .kit-label.second { margin-top: 64px; }
@@ -211,6 +214,20 @@
   </div>
 </section>
 
+<section class="ink flagship" id="flagship" aria-labelledby="flagship-title" style="padding-top:96px;padding-bottom:96px">
+  <div class="wrap">
+    <div class="spot reveal">
+      <div class="phone" aria-hidden="true"><div class="screen"><img src="/images/player/phone-recording.webp" alt="" loading="lazy"></div></div>
+      <div>
+        <span class="badge">Launching First &middot; January 2027</span>
+        <h2 id="flagship-title" class="gold-text">TREVINIUM Audio Recorder</h2>
+        <p>Turn your AirPods into a timecode-synced wireless lav mic with dual 24&nbsp;kHz raw and 48&nbsp;kHz enhanced capture.</p>
+        <a class="btn sm" href="/TreviniumAudioRecorder/">Explore TREVINIUM Audio Recorder &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="dark" id="apps" aria-labelledby="apps-title">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -277,20 +294,6 @@
           <div class="badges"><span class="plat">iPhone</span><span class="plat">Android</span></div>
           <div class="card-foot"><span class="status">Apr 1, 2027</span><span class="go">Learn More &rarr;</span></div>
         </a>
-    </div>
-  </div>
-</section>
-
-<section class="ink" id="flagship" aria-labelledby="flagship-title" style="padding-top:96px;padding-bottom:96px">
-  <div class="wrap">
-    <div class="spot reveal">
-      <div class="phone" aria-hidden="true"><div class="screen"><img src="/images/player/phone-recording.webp" alt="" loading="lazy"></div></div>
-      <div>
-        <span class="badge">Launching First &middot; January 2027</span>
-        <h2 id="flagship-title" class="gold-text">TREVINIUM Audio Recorder</h2>
-        <p>Turn your AirPods into a timecode-synced wireless lav mic with dual 24&nbsp;kHz raw and 48&nbsp;kHz enhanced capture.</p>
-        <a class="btn sm" href="/TreviniumAudioRecorder/">Explore TREVINIUM Audio Recorder &rarr;</a>
-      </div>
     </div>
   </div>
 </section>
