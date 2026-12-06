@@ -98,6 +98,10 @@
   .card { display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 24px; border: 1px solid #2A2A2D; border-top: 3px solid var(--gold); border-radius: 6px; background: #151517; text-decoration: none; color: var(--text-light); min-width: 0; transition: border-color .2s, transform .2s, box-shadow .2s; }
   .card:hover { border-color: var(--gold-lo); border-top-color: var(--gold); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
   .card-top { display: flex; align-items: center; gap: 16px; }
+  .pshot { flex: none; width: 72px; height: 128px; border-radius: 14px; background: #08070a; border: 1px solid rgba(217,172,69,.45); box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.03); padding: 3px; overflow: hidden; }
+  .pshot.wide { width: 176px; }
+  .pshot img { width: 100%; height: 100%; object-fit: contain; border-radius: 11px; }
+  .card-top { align-items: center; }
   .picon { flex: none; width: 72px; height: 72px; border-radius: 16px; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%,#3a301a,#14110b 62%,#0a0805); box-shadow: inset 0 0 0 1px rgba(217,172,69,.25); overflow: hidden; }
   .picon svg { width: 52px; height: 48px; }
   .picon img { width: 100%; height: 100%; object-fit: cover; }
@@ -175,6 +179,7 @@
     .btn { padding: 16px 26px; }
     footer .cols { grid-template-columns: 1fr; }
   }
+  @media (max-width: 480px) { .pshot { width: 64px; height: 112px; } .pshot.wide { width: 140px; } }
   @media (max-width: 380px) { nav.main { gap: 12px; } nav.main a { font-size: 10.5px; letter-spacing: .06em; } header.top .brand .name { font-size: 14px; } }
   @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 </style>
@@ -197,7 +202,7 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <h1 id="hero-title">
-      <img class="logo" src="/home-preview/images/trevinium-hero-logo.webp" width="1000" height="1000" alt="TREVINIUM">
+      <img class="logo" src="/images/home/trevinium-hero-logo.webp" width="1000" height="1000" alt="TREVINIUM">
       <span class="sr"> &mdash; </span>
       <span class="tag gold-text">Pro filmmaking and utility apps.<em>Built offline. Zero subscriptions.</em></span>
     </h1>
@@ -245,25 +250,25 @@
     <div class="kit-label reveal" id="filmmaking"><span>Filmmaking &amp; Storytelling</span><i></i></div>
     <div class="grid two-up reveal">
         <a class="card" href="/TreviniumProfessionalEditor/" aria-label="Trevinium Studio: learn more">
-          <div class="card-top"><span class="picon"><img src="/TreviniumProfessionalEditor/images/studio-mark.webp" alt=""></span><div><h3>Trevinium Studio</h3></div></div>
+          <div class="card-top"><span class="pshot"><img src="/images/home/app-studio.webp" alt="Trevinium Studio editor screen" loading="lazy"></span><div><h3>Trevinium Studio</h3></div></div>
           <p class="hook">A professional video editor on your phone. No subscription.</p>
           <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
           <div class="card-foot"><span class="status">Coming 2027</span><span class="go">Learn More &rarr;</span></div>
         </a>
         <a class="card" href="/TreviniumLens/" aria-label="Trevinium Lens: learn more">
-          <div class="card-top"><span class="picon"><img src="/TreviniumLens/images/card-thumb.webp" alt=""></span><div><h3>Trevinium Lens</h3></div></div>
+          <div class="card-top"><span class="pshot wide"><img src="/images/home/app-lens.webp" alt="Trevinium Lens camera screen" loading="lazy"></span><div><h3>Trevinium Lens</h3></div></div>
           <p class="hook">Professional Lenses: a cinema-lens camera app for your phone.</p>
           <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
           <div class="card-foot"><span class="status">In development</span><span class="go">Learn More &rarr;</span></div>
         </a>
         <a class="card" href="/ConsciousScreenplay/" aria-label="Conscious Screenplay: learn more">
-          <div class="card-top"><span class="picon"><svg viewBox="20 18 68 64" aria-hidden="true"><path d="M27,54C36,40.5 45,35 54,35C63,35 72,40.5 81,54C72,67.5 63,73 54,73C45,73 36,67.5 27,54Z" fill="none" stroke="#D9AC45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="54" r="13" fill="#D9AC45"/><circle cx="54" cy="54" r="2" fill="#14110b"/><circle cx="54" cy="47.5" r="2.4" fill="#14110b"/><circle cx="60.2" cy="52" r="2.4" fill="#14110b"/><circle cx="57.8" cy="59.4" r="2.4" fill="#14110b"/><circle cx="50.2" cy="59.4" r="2.4" fill="#14110b"/><circle cx="47.8" cy="52" r="2.4" fill="#14110b"/><path d="M54,24.5L54,29.5M41.5,27.6L43.4,32.2M66.5,27.6L64.6,32.2" stroke="#D9AC45" stroke-width="2.4" stroke-linecap="round"/></svg></span><div><h3>Conscious Screenplay</h3></div></div>
+          <div class="card-top"><span class="pshot wide"><img src="/images/home/app-conscious.webp" alt="Conscious Screenplay app window" loading="lazy"></span><div><h3>Conscious Screenplay</h3></div></div>
           <p class="hook">Talk to the characters in your script.</p>
           <div class="badges"><span class="plat">Windows</span><span class="plat">Mac</span></div>
           <div class="card-foot"><span class="status">Feb 14, 2027</span><span class="go">Learn More &rarr;</span></div>
         </a>
         <a class="card lead" href="/TreviniumAudioRecorder/" aria-label="TREVINIUM Audio Recorder: learn more">
-          <div class="card-top"><span class="picon"><img src="/images/player/logo-320.webp" alt=""></span><div><h3>TREVINIUM Audio Recorder</h3></div></div>
+          <div class="card-top"><span class="pshot"><img src="/images/home/app-recorder.webp" alt="TREVINIUM Audio Recorder screen" loading="lazy"></span><div><h3>TREVINIUM Audio Recorder</h3></div></div>
           <p class="hook">Turn your AirPods into a timecode-synced wireless lav mic.</p>
           <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
           <div class="card-foot"><span class="status">January 2027</span><span class="go">Learn More &rarr;</span></div>
@@ -272,16 +277,16 @@
 
     <div class="kit-label second reveal" id="utilities"><span>Smart Utilities</span><i></i></div>
     <div class="grid two-up reveal">
-        <a class="card" href="/TreviniumVision/" aria-label="Trevinium Vision: learn more">
-          <div class="card-top"><span class="picon"><img src="/TreviniumVision/images/trevinium-mark.webp" alt=""></span><div><h3>Trevinium Vision</h3></div></div>
-          <p class="hook">See the invisible. Twelve detectors, one app.</p>
-          <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
-          <div class="card-foot"><span class="status">Coming soon</span><span class="go">Learn More &rarr;</span></div>
-        </a>
         <a class="card" href="/ScreenAndVideoToText/" aria-label="Screen and Video to Text: learn more">
-          <div class="card-top"><span class="picon"><img src="/ScreenAndVideoToText/images/app-icon.webp" alt=""></span><div><h3>Screen and Video to Text</h3></div></div>
+          <div class="card-top"><span class="pshot"><img src="/images/home/app-svt.webp" alt="Screen and Video to Text screen" loading="lazy"></span><div><h3>Screen and Video to Text</h3></div></div>
           <p class="hook">If you can see it or hear it, you can copy it.</p>
           <div class="badges"><span class="plat">Android</span></div>
+          <div class="card-foot"><span class="status">Coming soon</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+        <a class="card" href="/TreviniumVision/" aria-label="Trevinium Vision: learn more">
+          <div class="card-top"><span class="pshot"><img src="/images/home/app-vision.webp" alt="Trevinium Vision layer setup screen" loading="lazy"></span><div><h3>Trevinium Vision</h3></div></div>
+          <p class="hook">See the invisible. Twelve detectors, one app.</p>
+          <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
           <div class="card-foot"><span class="status">Coming soon</span><span class="go">Learn More &rarr;</span></div>
         </a>
     </div>
@@ -289,7 +294,7 @@
     <div class="kit-label second reveal" id="games"><span>Educational Filmmaking Games</span><i></i></div>
     <div class="grid two-up reveal">
         <a class="card" href="/CutMaster/" aria-label="The Cut Master: learn more">
-          <div class="card-top"><span class="picon"><img src="/CutMaster/assets/icon.png" alt=""></span><div><h3>The Cut Master</h3></div></div>
+          <div class="card-top"><span class="pshot"><img src="/images/home/app-cutmaster.webp" alt="The Cut Master editing screen" loading="lazy"></span><div><h3>The Cut Master</h3></div></div>
           <p class="hook">An educational filmmaking game: cut the scene, then see how you score against the director's cut.</p>
           <div class="badges"><span class="plat">iPhone</span><span class="plat">Android</span></div>
           <div class="card-foot"><span class="status">Apr 1, 2027</span><span class="go">Learn More &rarr;</span></div>
@@ -368,8 +373,8 @@
           <li><a href="/TreviniumLens/">Trevinium Lens</a></li>
           <li><a href="/ConsciousScreenplay/">Conscious Screenplay</a></li>
           <li><a href="/TreviniumAudioRecorder/">TREVINIUM Audio Recorder</a></li>
-          <li><a href="/TreviniumVision/">Trevinium Vision</a></li>
           <li><a href="/ScreenAndVideoToText/">Screen and Video to Text</a></li>
+          <li><a href="/TreviniumVision/">Trevinium Vision</a></li>
           <li><a href="/CutMaster/">The Cut Master</a></li>
         </ul>
       </div>
