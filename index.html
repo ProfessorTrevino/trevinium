@@ -120,6 +120,17 @@
   .card:hover .go { text-decoration: underline; text-underline-offset: 4px; }
   .card.lead { border-color: var(--gold-lo); background: radial-gradient(120% 90% at 50% 0%, rgba(201,162,74,.12), #151517 70%); }
 
+  @media (min-width: 641px) {
+    .card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: auto auto auto 1fr; column-gap: 36px; row-gap: 14px; align-items: start; padding: 32px 36px 26px; }
+    .card.lead .card-top { display: contents; }
+    .card.lead .pshot { grid-column: 1; grid-row: 1 / 5; align-self: center; width: 112px; height: 200px; border-radius: 20px; }
+    .card.lead .card-top > div { grid-column: 2; grid-row: 1; }
+    .card.lead h3 { font-size: 30px; }
+    .card.lead .hook { grid-column: 2; grid-row: 2; font-size: 18px; }
+    .card.lead .badges { grid-column: 2; grid-row: 3; }
+    .card.lead .card-foot { grid-column: 2; grid-row: 4; align-self: end; width: 100%; }
+  }
+
   /* flagship spotlight */
   .spot { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 56px; align-items: center; border: 1px solid var(--line); border-radius: 24px; padding: 48px 56px; background: radial-gradient(110% 130% at 15% 50%, rgba(201,162,74,.20), rgba(19,18,21,1) 62%); box-shadow: 0 30px 70px rgba(0,0,0,.45); overflow: hidden; }
   .spot .phone { width: 250px; margin: -12px auto; border-radius: 40px; padding: 10px; background: linear-gradient(160deg,#2A2830,#0D0D10 60%); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px rgba(0,0,0,.6), 0 0 60px rgba(201,162,74,.14); }
@@ -297,6 +308,12 @@
 
     <div class="kit-label reveal" id="filmmaking"><span>Filmmaking &amp; Storytelling</span><i></i></div>
     <div class="grid two-up reveal">
+        <a class="card lead" href="/TreviniumAudioRecorder/" aria-label="TREVINIUM Audio Recorder: learn more">
+          <div class="card-top"><span class="pshot"><img src="/images/home/app-recorder.webp" alt="TREVINIUM Audio Recorder screen" loading="lazy"></span><div><h3>TREVINIUM Audio Recorder</h3></div></div>
+          <p class="hook">Turn your AirPods into a timecode-synced wireless lav mic.</p>
+          <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
+          <div class="card-foot"><span class="status">January 2027</span><span class="go">Learn More &rarr;</span></div>
+        </a>
         <a class="card" href="/TreviniumProfessionalEditor/" aria-label="Trevinium Studio: learn more">
           <div class="card-top"><span class="pshot"><img src="/images/home/app-studio.webp" alt="Trevinium Studio editor screen" loading="lazy"></span><div><h3>Trevinium Studio</h3></div></div>
           <p class="hook">A professional video editor on your phone. No subscription.</p>
@@ -320,12 +337,6 @@
           <p class="hook">A screenplay logic audit that finds contradictions.</p>
           <div class="badges"><span class="plat">Web</span></div>
           <div class="card-foot"><span class="status">Feb 14, 2027</span><span class="go">Learn More &rarr;</span></div>
-        </a>
-        <a class="card lead" href="/TreviniumAudioRecorder/" aria-label="TREVINIUM Audio Recorder: learn more">
-          <div class="card-top"><span class="pshot"><img src="/images/home/app-recorder.webp" alt="TREVINIUM Audio Recorder screen" loading="lazy"></span><div><h3>TREVINIUM Audio Recorder</h3></div></div>
-          <p class="hook">Turn your AirPods into a timecode-synced wireless lav mic.</p>
-          <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
-          <div class="card-foot"><span class="status">January 2027</span><span class="go">Learn More &rarr;</span></div>
         </a>
     </div>
 
@@ -418,11 +429,11 @@
       <div>
         <h4>Apps</h4>
         <ul>
+          <li><a href="/TreviniumAudioRecorder/">TREVINIUM Audio Recorder</a></li>
           <li><a href="/TreviniumProfessionalEditor/">Trevinium Studio</a></li>
           <li><a href="/TreviniumLens/">Trevinium Lens</a></li>
           <li><a href="/ConsciousScreenplay/">Conscious Screenplay</a></li>
           <li><a href="/PlotHoles/">Plot Holes</a></li>
-          <li><a href="/TreviniumAudioRecorder/">TREVINIUM Audio Recorder</a></li>
           <li><a href="/ScreenAndVideoToText/">Screen and Video to Text</a></li>
           <li><a href="/TreviniumVision/">Trevinium Vision</a></li>
           <li><a href="/CutMaster/">The Cut Master</a></li>
