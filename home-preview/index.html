@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TREVINIUM · Pro filmmaking and utility apps. Built offline. Zero subscriptions.</title>
+<meta name="description" content="Practical, local-first software engineered by filmmaker and educator John Treviño, MFA. Pro filmmaking and utility apps, built offline, with zero subscriptions.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="/images/brand/favicon-128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0B0B0C; --ink: #131215; --ink-2: #1B1A1E;
+    --line: rgba(201,162,74,.22);
+    --gold: #C9A24A; --gold-hi: #F1D58C; --gold-lo: #8C6B27;
+    --gold-grad: linear-gradient(180deg,#F6DE9A 0%,#D6B05A 45%,#A47E32 100%);
+    --ivory: #F7F3EA; --text-dark: #1B1813; --muted-dark: #5E5648;
+    --text-light: #F3EEE3; --muted-light: #A79F90;
+    --radius: 18px; --maxw: 1160px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { margin: 0; background: var(--black); color: var(--text-light); font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .gold-text { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* header */
+  header.top { position: sticky; top: 0; z-index: 50; background: rgba(11,11,12,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; border: 1px solid var(--line); }
+  .brand .name { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 20px; letter-spacing: .14em; white-space: nowrap; }
+  nav.main { display: flex; gap: 30px; }
+  nav.main a { text-decoration: none; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: #D9D2C3; padding: 6px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+  nav.main a:hover { color: var(--gold-hi); border-bottom-color: var(--gold); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 20px 0 96px; text-align: center; background: var(--black); }
+  .hero::before { content: ""; position: absolute; left: 50%; top: 300px; width: 1300px; height: 1300px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(201,162,74,.26), rgba(201,162,74,.08) 55%, transparent 72%); pointer-events: none; animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { opacity: .82; } 50% { opacity: 1; } }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold-grad); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero h1 { margin: 0; font-family: Cinzel, Georgia, serif; font-weight: 700; }
+  .hero h1 .logo { width: min(560px, 82vw, 54vh); height: auto; aspect-ratio: 1 / 1; margin: 0 auto; filter: drop-shadow(0 0 60px rgba(201,162,74,.38)); }
+  .hero h1 .tag { display: block; margin: -26px auto 0; max-width: 1000px; font-size: clamp(22px, 2.9vw, 40px); line-height: 1.15; letter-spacing: .02em; }
+  .hero h1 .tag em { font-style: normal; display: block; font-size: .56em; letter-spacing: .12em; text-transform: uppercase; margin-top: 16px; color: var(--gold-hi); -webkit-text-fill-color: var(--gold-hi); }
+  .hero .lede { font-size: clamp(17px, 1.9vw, 20px); color: #D9D2C3; margin: 22px auto 0; max-width: 720px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 18px 26px; justify-content: center; align-items: center; margin-top: 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; padding: 17px 34px; border-radius: 999px; background: var(--gold-grad); color: #1A140A; box-shadow: 0 10px 34px rgba(201,162,74,.28); transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(201,162,74,.42); }
+  .link-sec { text-decoration: none; font-size: 15px; letter-spacing: .12em; color: var(--gold-hi); font-weight: 600; border-bottom: 1px solid var(--gold-lo); padding-bottom: 3px; transition: border-color .2s; }
+  .link-sec:hover { border-bottom-color: var(--gold-hi); }
+
+  /* sections */
+  section { padding: 104px 0; }
+  .dark { background: var(--black); }
+  .ink { background: var(--ink); }
+  .ivory { background: var(--ivory); color: var(--text-dark); }
+  .ivory .eyebrow { color: var(--gold-lo); }
+  .sec-head { text-align: center; max-width: 780px; margin: 0 auto 56px; }
+  .sec-head h2 { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(34px,4.6vw,54px); line-height: 1.1; margin: 14px 0 16px; }
+  .sec-head p { margin: 0; font-size: 18px; color: var(--muted-light); }
+  .ivory .sec-head p { color: var(--muted-dark); }
+
+  /* app suite */
+  .kit-label { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; }
+  .kit-label span { font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .kit-label i { flex: 1; height: 1px; background: var(--line); }
+  .kit-label.second { margin-top: 64px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 24px; border: 1px solid #2A2A2D; border-top: 3px solid var(--gold); border-radius: 6px; background: #151517; text-decoration: none; color: var(--text-light); min-width: 0; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .card:hover { border-color: var(--gold-lo); border-top-color: var(--gold); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .card-top { display: flex; align-items: center; gap: 16px; }
+  .picon { flex: none; width: 72px; height: 72px; border-radius: 16px; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%,#3a301a,#14110b 62%,#0a0805); box-shadow: inset 0 0 0 1px rgba(217,172,69,.25); overflow: hidden; }
+  .picon svg { width: 52px; height: 48px; }
+  .picon img { width: 100%; height: 100%; object-fit: cover; }
+  .card h3 { margin: 0; font-family: Cinzel, Georgia, serif; font-size: 23px; line-height: 1.18; font-weight: 700; letter-spacing: .01em; }
+  .card .hook { margin: 0; color: #CFC7B7; font-size: 16px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .plat { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); color: #CFC7B7; }
+  .card-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .status { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #1A140A; background: var(--gold); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+  .go { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .08em; color: var(--gold-hi); white-space: nowrap; }
+  .card:hover .go { text-decoration: underline; text-underline-offset: 4px; }
+  .card.lead { border-color: var(--gold-lo); background: radial-gradient(120% 90% at 50% 0%, rgba(201,162,74,.12), #151517 70%); }
+
+  /* flagship spotlight */
+  .spot { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 56px; align-items: center; border: 1px solid var(--line); border-radius: 24px; padding: 48px 56px; background: radial-gradient(110% 130% at 15% 50%, rgba(201,162,74,.20), rgba(19,18,21,1) 62%); box-shadow: 0 30px 70px rgba(0,0,0,.45); overflow: hidden; }
+  .spot .phone { width: 250px; margin: -12px auto; border-radius: 40px; padding: 10px; background: linear-gradient(160deg,#2A2830,#0D0D10 60%); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 60px rgba(0,0,0,.6), 0 0 60px rgba(201,162,74,.14); }
+  .spot .phone .screen { border-radius: 31px; overflow: hidden; background: #000; }
+  .spot .phone img { width: 100%; height: auto; }
+  .spot .badge { display: inline-block; font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold-hi); }
+  .spot h2 { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(30px,4vw,46px); line-height: 1.1; margin: 18px 0 14px; }
+  .spot p { margin: 0 0 28px; color: #D9D2C3; font-size: 18px; max-width: 560px; }
+  .btn.sm { padding: 15px 28px; font-size: 14px; }
+
+  /* standard */
+  .standard { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: 1px solid #E0D6BE; border-radius: var(--radius); background: #fff; overflow: hidden; }
+  .standard > div { padding: 40px 34px; position: relative; }
+  .standard > div + div { border-left: 1px solid #EFE8D8; }
+  .standard .ico { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: var(--black); margin-bottom: 22px; box-shadow: 0 0 0 1px rgba(201,162,74,.4); }
+  .standard .ico svg { width: 28px; height: 28px; }
+  .standard h3 { font-family: Cinzel, Georgia, serif; font-size: 23px; margin: 0 0 10px; line-height: 1.2; }
+  .standard p { margin: 0; color: var(--muted-dark); font-size: 16.5px; }
+
+  /* founder */
+  .about { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 64px; align-items: center; }
+  .about h2 { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(34px,4.6vw,54px); line-height: 1.1; margin: 14px 0 0; }
+  .about p { margin: 0 0 18px; color: #D9D2C3; font-size: 18px; }
+  .about .creds { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 30px; }
+  .about .creds span { font-size: 13px; letter-spacing: .06em; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--gold-hi); }
+
+  /* footer */
+  footer { background: var(--black); border-top: 1px solid var(--line); padding: 54px 0 40px; color: var(--muted-light); font-size: 14.5px; }
+  footer .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+  footer .brand img { width: 44px; height: 44px; }
+  footer .brand .name { font-size: 19px; }
+  footer p { margin: 14px 0 0; max-width: 340px; line-height: 1.6; }
+  footer h4 { margin: 0 0 14px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  footer a { color: #D9D2C3; text-decoration: none; }
+  footer a:hover { color: var(--gold-hi); }
+  footer .legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; font-size: 13px; color: #7D766A; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .grid, .grid.two, .grid.two-up { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .spot { grid-template-columns: 1fr; padding: 40px 28px; gap: 44px; text-align: center; }
+    .spot p { margin-left: auto; margin-right: auto; }
+    .standard { grid-template-columns: 1fr; }
+    .standard > div + div { border-left: 0; border-top: 1px solid #EFE8D8; }
+    .about { grid-template-columns: 1fr; gap: 28px; }
+    footer .cols { grid-template-columns: 1fr 1fr; }
+    footer .cols > div:first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 72px 0; }
+    .grid, .grid.two, .grid.two-up { grid-template-columns: 1fr; }
+    header.top .wrap { height: auto; min-height: 60px; padding: 8px 14px; flex-wrap: wrap; row-gap: 4px; }
+    header.top .brand img { width: 34px; height: 34px; }
+    header.top .brand .name { font-size: 16px; letter-spacing: .1em; }
+    nav.main { gap: 16px; }
+    nav.main a { font-size: 11.5px; letter-spacing: .1em; }
+    .hero { padding: 36px 0 72px; }
+    .hero h1 .tag { margin-top: -6px; }
+    .btn { padding: 16px 26px; }
+    footer .cols { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 380px) { nav.main { gap: 12px; } nav.main a { font-size: 10.5px; letter-spacing: .06em; } header.top .brand .name { font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="TREVINIUM home"><img src="/images/brand/trevinium-mark.webp" alt=""><span class="name">TREVINIUM</span></a>
+    <nav class="main" aria-label="Primary">
+      <a href="#apps">Apps</a>
+      <a href="#standard">Philosophy</a>
+      <a href="#about">About</a>
+      <a href="mailto:ProfessorJohnTrevino@gmail.com?subject=TREVINIUM%20Support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">
+      <img class="logo" src="/home-preview/images/trevinium-hero-logo.webp" width="1000" height="1000" alt="TREVINIUM">
+      <span class="sr"> &mdash; </span>
+      <span class="tag gold-text">Pro filmmaking and utility apps.<em>Built offline. Zero subscriptions.</em></span>
+    </h1>
+    <p class="lede">Practical, local-first software engineered by filmmaker and educator John Treviño, MFA&mdash;built for creators who want real production tools without monthly fees or cloud lock-in.</p>
+    <div class="cta-row">
+      <a class="btn" href="#apps">Explore All Apps</a>
+      <a class="link-sec" href="https://johntrevinomfa.com/" target="_blank" rel="noopener">Meet the Founder &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="apps" aria-labelledby="apps-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The App Suite</span>
+      <h2 id="apps-title">Seven apps. <span class="gold-text">One standard.</span></h2>
+      <p>Professional tools for filmmakers, students and everyday creators. Every one runs on your own device.</p>
+    </div>
+
+    <div class="kit-label reveal"><span>Filmmaking &amp; Storytelling</span><i></i></div>
+    <div class="grid two-up reveal">
+        <a class="card" href="/TreviniumProfessionalEditor/" aria-label="Trevinium Studio: learn more">
+          <div class="card-top"><span class="picon"><img src="/TreviniumProfessionalEditor/images/studio-mark.webp" alt=""></span><div><h3>Trevinium Studio</h3></div></div>
+          <p class="hook">A professional video editor on your phone. No subscription.</p>
+          <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
+          <div class="card-foot"><span class="status">Coming 2027</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+        <a class="card" href="/TreviniumLens/" aria-label="Trevinium Lens: learn more">
+          <div class="card-top"><span class="picon"><img src="/TreviniumLens/images/card-thumb.webp" alt=""></span><div><h3>Trevinium Lens</h3></div></div>
+          <p class="hook">Professional Lenses: a cinema-lens camera app for your phone.</p>
+          <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
+          <div class="card-foot"><span class="status">In development</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+        <a class="card" href="/ConsciousScreenplay/" aria-label="Conscious Screenplay: learn more">
+          <div class="card-top"><span class="picon"><svg viewBox="20 18 68 64" aria-hidden="true"><path d="M27,54C36,40.5 45,35 54,35C63,35 72,40.5 81,54C72,67.5 63,73 54,73C45,73 36,67.5 27,54Z" fill="none" stroke="#D9AC45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="54" r="13" fill="#D9AC45"/><circle cx="54" cy="54" r="2" fill="#14110b"/><circle cx="54" cy="47.5" r="2.4" fill="#14110b"/><circle cx="60.2" cy="52" r="2.4" fill="#14110b"/><circle cx="57.8" cy="59.4" r="2.4" fill="#14110b"/><circle cx="50.2" cy="59.4" r="2.4" fill="#14110b"/><circle cx="47.8" cy="52" r="2.4" fill="#14110b"/><path d="M54,24.5L54,29.5M41.5,27.6L43.4,32.2M66.5,27.6L64.6,32.2" stroke="#D9AC45" stroke-width="2.4" stroke-linecap="round"/></svg></span><div><h3>Conscious Screenplay</h3></div></div>
+          <p class="hook">Talk to the characters in your script.</p>
+          <div class="badges"><span class="plat">Windows</span><span class="plat">Mac</span></div>
+          <div class="card-foot"><span class="status">Feb 14, 2027</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+        <a class="card" href="/CutMaster/" aria-label="The Cut Master: learn more">
+          <div class="card-top"><span class="picon"><img src="/CutMaster/assets/icon.png" alt=""></span><div><h3>The Cut Master</h3></div></div>
+          <p class="hook">The scene is shot. The cut is yours.</p>
+          <div class="badges"><span class="plat">iPhone</span><span class="plat">Android</span></div>
+          <div class="card-foot"><span class="status">Apr 1, 2027</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+    </div>
+
+    <div class="kit-label second reveal"><span>Smart Utilities</span><i></i></div>
+    <div class="grid two reveal">
+        <a class="card lead" href="/TreviniumAudioRecorder/" aria-label="TREVINIUM Audio Recorder: learn more">
+          <div class="card-top"><span class="picon"><img src="/images/player/logo-320.webp" alt=""></span><div><h3>TREVINIUM Audio Recorder</h3></div></div>
+          <p class="hook">Turn your AirPods into a timecode-synced wireless lav mic.</p>
+          <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
+          <div class="card-foot"><span class="status">January 2027</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+        <a class="card" href="/TreviniumVision/" aria-label="Trevinium Vision: learn more">
+          <div class="card-top"><span class="picon"><img src="/TreviniumVision/images/trevinium-mark.webp" alt=""></span><div><h3>Trevinium Vision</h3></div></div>
+          <p class="hook">See the invisible. Twelve detectors, one app.</p>
+          <div class="badges"><span class="plat">Android</span><span class="plat">iPhone</span></div>
+          <div class="card-foot"><span class="status">Coming soon</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+        <a class="card" href="/ScreenAndVideoToText/" aria-label="Screen and Video to Text: learn more">
+          <div class="card-top"><span class="picon"><img src="/ScreenAndVideoToText/images/app-icon.webp" alt=""></span><div><h3>Screen and Video to Text</h3></div></div>
+          <p class="hook">If you can see it or hear it, you can copy it.</p>
+          <div class="badges"><span class="plat">Android</span></div>
+          <div class="card-foot"><span class="status">Coming soon</span><span class="go">Learn More &rarr;</span></div>
+        </a>
+    </div>
+  </div>
+</section>
+
+<section class="ink" id="flagship" aria-labelledby="flagship-title" style="padding-top:96px;padding-bottom:96px">
+  <div class="wrap">
+    <div class="spot reveal">
+      <div class="phone" aria-hidden="true"><div class="screen"><img src="/images/player/phone-recording.webp" alt="" loading="lazy"></div></div>
+      <div>
+        <span class="badge">Launching First &middot; January 2027</span>
+        <h2 id="flagship-title" class="gold-text">TREVINIUM Audio Recorder</h2>
+        <p>Turn your AirPods into a timecode-synced wireless lav mic with dual 24&nbsp;kHz raw and 48&nbsp;kHz enhanced capture.</p>
+        <a class="btn sm" href="/TreviniumAudioRecorder/">Explore TREVINIUM Audio Recorder &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ivory" id="standard" aria-labelledby="standard-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our promise</span>
+      <h2 id="standard-title">The TREVINIUM Standard</h2>
+      <p>One promise behind every app we build.</p>
+    </div>
+    <div class="standard reveal">
+      <div>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#E9CE86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.5 18.5h3"/><path d="M4 4l16 16"/></svg></span>
+        <h3>100% Offline &amp; Local</h3>
+        <p>Every app runs directly on your device. No accounts to create, no files uploaded to a server, and no internet needed on set.</p>
+      </div>
+      <div>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#E9CE86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-1-1.5-1.5-2.8-1.5-1.6 0-2.7.8-2.7 2 0 3 5.7 1.4 5.7 4.5 0 1.3-1.2 2.1-2.9 2.1-1.4 0-2.5-.6-3-1.7M12 6v1.7M12 16.3V18"/></svg></span>
+        <h3>No Subscriptions</h3>
+        <p>Buy your software once and own it. No recurring monthly charges or locked basic features.</p>
+      </div>
+      <div>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#E9CE86" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v11H3z"/><path d="M3 9l2.5-5.5 4 1.2L7 10.2M9.5 4.7l4 1.2L11 11.2M13.5 5.9l4 1.2-2.5 5.4M17.5 7.1L21 8"/></svg></span>
+        <h3>Set-Tested Engineering</h3>
+        <p>Designed from over 20 years of network television production, independent filmmaking, and university teaching.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about reveal">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2 id="about-title">Made by a <span class="gold-text">filmmaker.</span></h2>
+      </div>
+      <div>
+        <p>TREVINIUM comes from Professor John Treviño, MFA, a filmmaker and educator in South Texas. We build accessible, professional-grade tools for independent filmmakers, students, and everyday creators&mdash;software that respects your budget, your privacy and your time on set.</p>
+        <div class="creds"><span>Network television</span><span>Independent film</span><span>University teaching</span></div>
+        <a class="link-sec" href="https://johntrevinomfa.com/" target="_blank" rel="noopener">Meet John at johntrevinomfa.com &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#top"><img src="/images/brand/trevinium-mark.webp" alt=""><span class="name">TREVINIUM</span></a>
+        <p>Pro filmmaking and utility apps. Built offline. Zero subscriptions.</p>
+      </div>
+      <div>
+        <h4>Apps</h4>
+        <ul>
+          <li><a href="/TreviniumAudioRecorder/">TREVINIUM Audio Recorder</a></li>
+          <li><a href="/TreviniumProfessionalEditor/">Trevinium Studio</a></li>
+          <li><a href="/TreviniumLens/">Trevinium Lens</a></li>
+          <li><a href="/ConsciousScreenplay/">Conscious Screenplay</a></li>
+          <li><a href="/CutMaster/">The Cut Master</a></li>
+          <li><a href="/TreviniumVision/">Trevinium Vision</a></li>
+          <li><a href="/ScreenAndVideoToText/">Screen and Video to Text</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="mailto:ProfessorJohnTrevino@gmail.com?subject=TREVINIUM%20Support">Contact &amp; Support</a></li>
+          <li><a href="/home-preview/privacy/">Privacy Policy</a></li>
+          <li><a href="https://johntrevinomfa.com/" target="_blank" rel="noopener">John Treviño, MFA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>&copy; 2026 TREVINIUM. All rights reserved.</span><span>Support: <a href="mailto:ProfessorJohnTrevino@gmail.com">ProfessorJohnTrevino@gmail.com</a></span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
