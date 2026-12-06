@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TREVINIUM LENS · Professional Lenses</title>
+<meta name="description" content="TREVINIUM LENS is a professional cinema-lens camera app for Android and iPhone. Pick a lens, see its look live in the viewfinder and record: 24mm Cinema Wide, 35mm Vintage, 50mm Swirl, Anamorphic 2X and more. Real-time, 100% offline. In development.">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:title" content="TREVINIUM LENS · Professional Lenses">
+<meta property="og:description" content="A professional cinema-lens camera app for Android and iPhone. Real-time capture, 100% offline. In development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trevinium.com/TreviniumLens/">
+<meta property="og:image" content="https://trevinium.com/TreviniumLens/images/og-lens.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trevinium.com/TreviniumLens/">
+<link rel="icon" href="images/trevinium-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0B0B0C;
+    --ink: #131215;
+    --ink-2: #1B1A1E;
+    --line: rgba(201, 162, 74, 0.22);
+    --gold: #C9A24A;
+    --gold-hi: #F1D58C;
+    --gold-lo: #8C6B27;
+    --gold-grad: linear-gradient(180deg, #F6DE9A 0%, #D6B05A 45%, #A47E32 100%);
+    --ivory: #F7F3EA;
+    --text-dark: #1B1813;
+    --muted-dark: #5E5648;
+    --text-light: #F3EEE3;
+    --muted-light: #A79F90;
+    --edit: #D4A352; --audio: #3FBF8F; --color: #FF8A3D; --words: #9B7BFF; --motion: #3FB8FF; --out: #F1D58C;
+    --radius: 18px;
+    --maxw: 1160px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--black); color: var(--text-light);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .gold-text { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+  /* header */
+  header.top {
+    position: sticky; top: 0; z-index: 50; background: rgba(11, 11, 12, 0.82);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  header.top .brand .name { white-space: nowrap; }
+  header.top .pill-soon { flex: none; margin-left: auto; }
+  .brand img { width: 40px; height: 40px; border: 1px solid var(--line); }
+  .brand .name { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 20px; letter-spacing: 0.14em; }
+  .brand .sub { font-size: 12px; letter-spacing: 0.42em; color: var(--text-light); margin-left: 2px; }
+  .pill-soon {
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold-hi); white-space: nowrap;
+  }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 40px; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto -10%; height: 900px;
+    background: radial-gradient(closest-side, rgba(201, 162, 74, 0.20), transparent 70%); pointer-events: none;
+  }
+  .reel { position: absolute; left: 0; right: 0; top: 470px; height: 64px; opacity: 0.18; pointer-events: none; overflow: hidden; }
+  .reel i {
+    position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 18px, rgba(201,162,74,.9) 18px 30px) top / 100% 9px no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 18px, rgba(201,162,74,.9) 18px 30px) bottom / 100% 9px no-repeat,
+      repeating-linear-gradient(90deg, rgba(201,162,74,.35) 0 2px, transparent 2px 96px) center / 100% 40px no-repeat;
+    animation: reel 18s linear infinite;
+  }
+  @keyframes reel { to { transform: translateX(-50%); } }
+  .hero-copy { position: relative; text-align: center; max-width: 840px; margin: 0 auto; }
+  .hero h1 {
+    font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(42px, 7vw, 88px);
+    line-height: 1.04; margin: 18px 0 18px; letter-spacing: 0.02em;
+  }
+  .hero .lede { font-size: clamp(18px, 2.2vw, 22px); color: #D9D2C3; margin: 0 auto; max-width: 660px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 32px; }
+  .store {
+    display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 22px 12px 18px; border-radius: 14px;
+    background: #000; border: 1px solid rgba(255, 255, 255, 0.22); min-width: 230px;
+  }
+  .store svg { width: 28px; height: 28px; flex: none; }
+  .store small { display: block; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-hi); }
+  .store b { display: block; font-size: 19px; font-weight: 600; line-height: 1.2; }
+  .price-line { margin-top: 22px; color: var(--muted-light); font-size: 15px; letter-spacing: 0.02em; }
+  .price-line strong { color: var(--gold-hi); font-weight: 600; }
+
+  /* phones */
+  .phones { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 34px; margin-top: 64px; }
+  .phone {
+    position: relative; border-radius: 44px; padding: 12px; background: linear-gradient(160deg, #2A2830, #0D0D10 60%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(201, 162, 74, 0.10);
+  }
+  .phone .screen { border-radius: 34px; overflow: hidden; background: #000; position: relative; aspect-ratio: 1080 / 2081; }
+  .phone .screen img { width: 100%; height: 100%; object-fit: cover; }
+  .phone.main { width: 340px; z-index: 2; }
+  .phone.side { width: 250px; opacity: 0.96; }
+  .phone-cap { text-align: center; font-size: 13px; color: var(--muted-light); margin-top: 14px; letter-spacing: 0.04em; }
+
+  /* stats */
+  .stats {
+    margin-top: 72px; display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .stat { padding: 30px 12px; text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat .n { font-family: Cinzel, Georgia, serif; font-size: 44px; font-weight: 700; line-height: 1; }
+  .stat .l { margin-top: 10px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-light); }
+
+  /* sections */
+  section { padding: 110px 0; }
+  .ivory { background: var(--ivory); color: var(--text-dark); }
+  .ivory .eyebrow { color: var(--gold-lo); }
+  .dark { background: var(--black); }
+  .ink { background: var(--ink); }
+  .sec-head { text-align: center; max-width: 780px; margin: 0 auto 56px; }
+  .sec-head h2 { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.1; margin: 14px 0 16px; }
+  .sec-head p { margin: 0; font-size: 18px; color: var(--muted-dark); }
+  .dark .sec-head p, .ink .sec-head p { color: var(--muted-light); }
+
+  /* feature groups */
+  .groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .group {
+    background: #fff; border: 1px solid #E6DECB; border-radius: var(--radius); padding: 28px 28px 24px;
+    position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .group:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(60, 45, 15, 0.12); }
+  .group::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+  .group .tag {
+    display: inline-block; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700;
+    font-size: 12px; letter-spacing: 0.06em; color: #111; background: var(--c); padding: 4px 12px; border-radius: 999px;
+  }
+  .group .num { position: absolute; right: 22px; top: 18px; font-family: Cinzel, Georgia, serif; font-size: 28px; color: #E3D9C2; font-weight: 700; }
+  .group h3 { margin: 14px 0 4px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .group .intro { margin: 0 0 14px; color: var(--muted-dark); font-size: 15.5px; }
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .group li { position: relative; padding: 9px 0 9px 26px; border-top: 1px solid #EFE8D8; font-size: 15.5px; line-height: 1.5; color: #2A251C; }
+  .group li::before {
+    content: ""; position: absolute; left: 4px; top: 16px; width: 9px; height: 9px; border-radius: 2px;
+    background: var(--c); transform: rotate(45deg);
+  }
+  .group li b { font-weight: 650; color: var(--text-dark); }
+
+  /* why */
+  .why { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .why h2 { font-family: Cinzel, Georgia, serif; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.1; margin: 14px 0 18px; }
+  .why p { color: #CFC7B7; margin: 0 0 16px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stack span {
+    font-size: 14px; padding: 9px 14px; border-radius: 10px; background: var(--ink-2); border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #9E978A; text-decoration: line-through; text-decoration-color: rgba(201, 162, 74, 0.7);
+  }
+  .one {
+    border-radius: 24px; padding: 36px; text-align: center;
+    background: radial-gradient(120% 120% at 50% 0%, rgba(201, 162, 74, 0.22), rgba(19, 18, 21, 1) 60%); border: 1px solid var(--line);
+  }
+  .one img { width: 108px; height: 108px; margin: 0 auto 18px; border: 1px solid var(--line); }
+  .one .t { font-family: Cinzel, Georgia, serif; font-size: 28px; font-weight: 700; letter-spacing: 0.06em; }
+  .one .s { color: var(--muted-light); margin-top: 6px; }
+  .arrow { text-align: center; color: var(--gold); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; margin: 18px 0; }
+
+  /* who */
+  .who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .who .card { background: #fff; border: 1px solid #E6DECB; border-radius: var(--radius); padding: 26px; }
+  .who .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--black); margin-bottom: 16px; }
+  .who .ico svg { width: 24px; height: 24px; }
+  .who h3 { margin: 0 0 8px; font-size: 18.5px; }
+  .who p { margin: 0; color: var(--muted-dark); font-size: 15.5px; }
+
+  /* privacy */
+  .privacy { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .privacy div { padding: 30px 26px; }
+  .privacy div + div { border-left: 1px solid var(--line); }
+  .privacy b { display: block; font-family: Cinzel, Georgia, serif; font-size: 22px; margin-bottom: 8px; }
+  .privacy span { color: #C9C1B2; font-size: 15.5px; }
+
+  /* cta */
+  .cta { text-align: center; position: relative; overflow: hidden; }
+  .cta::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(201, 162, 74, 0.18), transparent 70%); pointer-events: none;
+  }
+  .cta img.mark { width: 120px; height: 120px; margin: 0 auto 26px; border: 1px solid var(--line); position: relative; }
+  .cta h2 { position: relative; font-family: Cinzel, Georgia, serif; font-size: clamp(36px, 5.4vw, 64px); line-height: 1.08; margin: 10px 0 18px; }
+  .cta p { position: relative; color: #CFC7B7; max-width: 640px; margin: 0 auto 32px; }
+  .cta .stores { position: relative; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted-light); font-size: 13.5px; }
+  footer .row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  footer .fine { margin-top: 18px; font-size: 12px; color: #7D766A; line-height: 1.6; }
+  footer a { color: var(--gold-hi); text-decoration: none; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+
+  /* ---------- showcase: real screens ---------- */
+  .show { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+  .show + .show { margin-top: 110px; }
+  .show.flip .shot { order: 2; }
+  .shot { display: flex; justify-content: center; }
+  .shot .phone { width: 300px; }
+  .shot .phone .screen { aspect-ratio: auto; }
+  .shot .phone .screen img { height: auto; }
+  .shot.pair { gap: 18px; }
+  .shot.pair .phone { width: 240px; }
+  .show .copy .tag {
+    display: inline-block; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700;
+    font-size: 12px; letter-spacing: 0.06em; color: #111; background: var(--c); padding: 4px 12px; border-radius: 999px;
+  }
+  .show h3 { font-family: Cinzel, Georgia, serif; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; margin: 16px 0 14px; }
+  .show p { color: #CFC7B7; margin: 0 0 18px; }
+  .show ul { list-style: none; margin: 0; padding: 0; }
+  .show li { position: relative; padding: 8px 0 8px 28px; color: #E6DFD1; border-top: 1px solid rgba(255,255,255,0.07); font-size: 16px; }
+  .show li::before {
+    content: ""; position: absolute; left: 4px; top: 15px; width: 9px; height: 9px; border-radius: 2px;
+    background: var(--c); transform: rotate(45deg);
+  }
+
+  /* ---------- comparison ---------- */
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: var(--radius); }
+  table.cmp { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 15px; }
+  .cmp th, .cmp td { padding: 16px 12px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.07); vertical-align: middle; }
+  .cmp thead th { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-light); font-weight: 600; background: var(--ink); }
+  .cmp th.row { text-align: left; color: var(--text-light); font-weight: 600; font-size: 15.5px; letter-spacing: 0; text-transform: none; width: 27%;
+    position: sticky; left: 0; background: var(--ink); z-index: 1; }
+  .cmp tbody tr:last-child td, .cmp tbody tr:last-child th { border-bottom: 0; }
+  .cmp .us { background: rgba(201,162,74,0.10); }
+  .cmp thead th.us { color: var(--gold-hi); background: #221d14; }
+  .cmp thead th.us img { width: 34px; height: 34px; margin: 0 auto 6px; border: 1px solid var(--line); }
+  .mk { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 800; font-size: 16px; line-height: 1; }
+  .mk.y { background: var(--gold-grad); color: #1A140A; }
+  .mk.n { background: rgba(255,255,255,0.06); color: #8A8378; border: 1px solid rgba(255,255,255,0.10); }
+  .mk.u { color: #6F695F; background: none; font-weight: 600; }
+  .cell-note { display: block; margin-top: 6px; font-size: 12px; color: var(--muted-light); line-height: 1.35; }
+  .chip { display: inline-block; font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); color: #CFC7B7; }
+  .cmp-legend { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 20px; color: var(--muted-light); font-size: 13.5px; }
+  .cmp-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .cmp-legend .mk { width: 22px; height: 22px; font-size: 12px; }
+  .cmp-swipe { display: none; text-align: center; color: var(--muted-light); font-size: 13px; margin-top: 10px; }
+  .cmp-fine { margin: 18px auto 0; max-width: 880px; text-align: center; font-size: 12.5px; color: #7D766A; line-height: 1.6; }
+  .cmp-fine a { color: #B9A57A; }
+
+  /* ---------- big footer logo ---------- */
+  .endmark { text-align: center; padding: 64px 0 8px; }
+  .endmark img { width: 220px; height: auto; margin: 0 auto; filter: drop-shadow(0 0 40px rgba(201,162,74,0.25)); }
+  .endmark .sub { margin-top: 14px; font-family: Cinzel, Georgia, serif; letter-spacing: 0.42em; font-size: 14px; color: var(--gold-hi); }
+
+  @media (max-width: 900px) {
+    .show { grid-template-columns: 1fr; gap: 34px; }
+    .show.flip .shot { order: 0; }
+    .show + .show { margin-top: 80px; }
+    .shot .phone { width: min(300px, 76vw); }
+    .shot.pair .phone { width: min(200px, 42vw); }
+    .cmp-swipe { display: block; }
+  }
+
+  @media (max-width: 1000px) {
+    .who { grid-template-columns: repeat(2, 1fr); }
+    .why { grid-template-columns: 1fr; }
+    .privacy { grid-template-columns: repeat(2, 1fr); }
+    .privacy div:nth-child(3) { border-left: 0; }
+    .privacy div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .phone.main { width: 300px; }
+    .phone.side { width: 210px; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    section { padding: 80px 0; }
+    .hero { padding-top: 48px; }
+    .phones { gap: 14px; }
+    .phone.main { width: min(300px, 78vw); }
+    .side-wrap { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .groups, .who, .privacy { grid-template-columns: 1fr; }
+    .privacy div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .brand .sub { display: none; }
+    .store { min-width: 0; width: 100%; max-width: 320px; }
+    .group { padding: 24px 20px 20px; }
+  }
+
+  /* small phones: logo and pill share the header without touching */
+  @media (max-width: 440px) {
+    header.top .wrap { padding: 8px 14px; height: auto; min-height: 60px; flex-wrap: wrap; row-gap: 6px; }
+    header.top .brand { gap: 9px; }
+    header.top .brand img { width: 34px; height: 34px; }
+    header.top .brand .name { font-size: 16px; letter-spacing: 0.1em; }
+    header.top .pill-soon { font-size: 10.5px; letter-spacing: 0.12em; padding: 6px 10px; }
+  }
+  @media (max-width: 340px) {
+    header.top .brand .name { font-size: 14px; letter-spacing: 0.06em; }
+    header.top .pill-soon { font-size: 9.5px; padding: 5px 8px; letter-spacing: 0.08em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reel i { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Trevinium Lens additions ---------- */
+  .hero h1 .sub-line { display: block; font-size: clamp(22px, 3.2vw, 38px); letter-spacing: 0.32em; text-transform: uppercase; margin-top: 14px; color: var(--gold-hi); -webkit-text-fill-color: var(--gold-hi); }
+  .viewfinder {
+    position: relative; max-width: 980px; margin: 64px auto 0; border-radius: 26px; padding: 10px;
+    background: linear-gradient(160deg, #2A2830, #0D0D10 60%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 40px 80px rgba(0,0,0,0.6), 0 0 80px rgba(201,162,74,0.12);
+  }
+  .viewfinder .screen { border-radius: 18px; overflow: hidden; background: #000; }
+  .viewfinder img { width: 100%; height: auto; }
+  .lineup-card {
+    max-width: 900px; margin: 0 auto 64px; border-radius: 22px; padding: 10px; border: 1px solid var(--line);
+    background: radial-gradient(120% 120% at 50% 0%, rgba(201,162,74,0.16), rgba(19,18,21,1) 62%);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+  }
+  .lineup-card img { width: 100%; height: auto; border-radius: 14px; }
+  .lenses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .lens {
+    background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 22px; position: relative; overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .lens:hover { transform: translateY(-3px); border-color: rgba(201,162,74,0.5); }
+  .lens::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold-grad); }
+  .lens .mm { font-family: Cinzel, Georgia, serif; font-weight: 700; font-size: 38px; line-height: 1; }
+  .lens h3 { margin: 10px 0 4px; font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
+  .lens .ratio { display: inline-block; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.06em; color: #111; background: var(--gold); padding: 3px 10px; border-radius: 999px; margin-bottom: 14px; }
+  .lens p { margin: 0; color: #CFC7B7; font-size: 15.5px; }
+  .lens.pack .ratio { background: transparent; color: var(--gold-hi); border: 1px solid var(--gold); }
+  .kit-label { display: flex; align-items: center; gap: 16px; margin: 0 0 22px; }
+  .kit-label span { font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .kit-label i { flex: 1; height: 1px; background: var(--line); }
+  .kit-label + .lenses + .kit-label { margin-top: 56px; }
+  .lenses.two { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
+  .workflow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .workflow div { padding: 34px 28px; }
+  .workflow div + div { border-left: 1px solid var(--line); }
+  .workflow .n { font-family: Cinzel, Georgia, serif; font-size: 44px; font-weight: 700; line-height: 1; }
+  .workflow b { display: block; font-family: Cinzel, Georgia, serif; font-size: 22px; margin: 12px 0 8px; }
+  .workflow span { color: #C9C1B2; font-size: 15.5px; }
+  .lenses.four { grid-template-columns: repeat(4, 1fr); }
+  .lenses.four .lens { padding: 24px 20px 20px; }
+  .lenses.four .lens .mm { font-size: 34px; }
+  @media (max-width: 1000px) { .lenses, .lenses.four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) {
+    .lenses, .lenses.four, .lenses.two { grid-template-columns: 1fr; }
+    .workflow { grid-template-columns: 1fr; }
+    .workflow div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .viewfinder { margin-top: 44px; border-radius: 18px; padding: 6px; }
+    .viewfinder .screen { border-radius: 13px; }
+    .hero h1 .sub-line { letter-spacing: 0.2em; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Trevinium Lens home">
+      <img src="images/trevinium-mark.webp" alt="Trevinium gold T mark">
+      <span class="name gold-text">TREVINIUM</span><span class="sub">LENS</span>
+    </a>
+    <span class="pill-soon">In development</span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="reel" aria-hidden="true"><i></i></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">A professional cinema-lens camera app</div>
+      <h1><span class="gold-text">TREVINIUM LENS</span><span class="sub-line">Professional Lenses</span></h1>
+      <p class="lede">A professional cinema camera app for your phone with a case of virtual lenses. Tap a lens, see its look live in the viewfinder and record. Real-time, fully offline, for Android and iPhone.</p>
+      <div class="stores">
+        <div class="store"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z" stroke="#F1D58C" stroke-width="1.6" stroke-linejoin="round"/></svg><div><small>In development</small><b>Android</b></div></div>
+        <div class="store"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#F1D58C" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="#F1D58C" stroke-width="1.6" stroke-linecap="round"/></svg><div><small>In development</small><b>iPhone</b></div></div>
+      </div>
+      <div class="price-line"><strong>Real-time capture</strong> · 100% offline · Lens-baked file plus a clean master · Wireless Pocket DIT backup</div>
+    </div>
+
+    <div class="viewfinder reveal">
+      <div class="screen"><img src="images/camera-ui.webp" alt="The Trevinium Lens camera screen: a black-and-gold landscape viewfinder with record timecode, framing guides, audio meters and a lens carousel along the bottom" width="1600" height="1195"></div>
+    </div>
+    <div class="phone-cap">The Trevinium Lens camera, from the development build</div>
+
+    <div class="stats">
+      <div class="stat"><div class="n gold-text">6</div><div class="l">Lenses</div></div>
+      <div class="stat"><div class="n gold-text">100%</div><div class="l">Offline</div></div>
+      <div class="stat"><div class="n gold-text">2</div><div class="l">Files per take</div></div>
+      <div class="stat"><div class="n gold-text">1</div><div class="l">Tap to change lens</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LENS LINEUP ============ -->
+<section class="dark" id="lenses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">The lens case</div>
+      <h2>Six lenses. One camera.</h2>
+      <p>Each lens has its own look, its own frame and its own character, the way a cinematographer chooses glass. Each lens runs its own private neural model, right on your phone.</p>
+    </div>
+
+    <div class="lineup-card reveal"><img src="images/lens-lineup.webp" alt="Trevinium Lens lineup: 24mm Cinema Wide, 35mm Vintage, 50mm Swirl, Anamorphic 2X, Lunar 50 and 16mm Documentary, with real-time capture, 100% offline, dual-file capture and Pocket DIT backup" width="1536" height="1024" loading="lazy"></div>
+
+    <div class="kit-label reveal"><span>Core Cinema Kit</span><i></i></div>
+    <div class="lenses four">
+      <div class="lens reveal"><div class="mm gold-text">24mm</div><h3>Cinema Wide</h3><span class="ratio">1.85 : 1</span><p>Big, expansive environments with subtle barrel distortion, natural flare control and clean edges.</p></div>
+      <div class="lens reveal"><div class="mm gold-text">35mm</div><h3>Vintage</h3><span class="ratio">1.85 : 1</span><p>Classic cinema character: warm halation around lights, gentle corner softness, soft highlight roll-off and organic grain.</p></div>
+      <div class="lens reveal"><div class="mm gold-text">50mm</div><h3>Swirl</h3><span class="ratio">4 : 3</span><p>Classic portrait glass with a crisp center, swirling background bokeh and pronounced optical vignetting.</p></div>
+      <div class="lens reveal"><div class="mm gold-text">2X</div><h3>Anamorphic</h3><span class="ratio">2.39 : 1</span><p>Ultra-widescreen CinemaScope with oval bokeh, softened edges and horizontal streak flares.</p></div>
+    </div>
+
+    <div class="kit-label reveal" style="margin-top:56px"><span>Specialty lenses</span><i></i></div>
+    <div class="lenses two">
+      <div class="lens pack reveal"><div class="mm gold-text">Lunar 50</div><h3>f/0.7 Candlelight</h3><span class="ratio">Specialty</span><p>Extreme low-light bloom, a razor-thin focus plane and heavy vintage edge falloff.</p></div>
+      <div class="lens pack reveal"><div class="mm gold-text">16mm</div><h3>Documentary</h3><span class="ratio">4 : 3</span><p>Organic film grain, subtle gate weave and punchy, archival highlight roll-off.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS (WORKFLOW) ============ -->
+<section class="ink" id="workflow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Built for the set</div>
+      <h2>Pick a lens. <span class="gold-text">Roll camera.</span></h2>
+      <p>No menus to dig through and no sliders to chase. Choose the glass, see it live and record.</p>
+    </div>
+    <div class="workflow reveal">
+      <div><div class="n gold-text">01</div><b>Frame</b><span>Set your aspect ratio and framing guides in a distraction-free black-and-gold viewfinder.</span></div>
+      <div><div class="n gold-text">02</div><b>Choose the lens</b><span>Swipe the lens carousel and tap. The look changes live in front of you.</span></div>
+      <div><div class="n gold-text">03</div><b>Record</b><span>Roll with timecode, zebras and audio meters, and let Pocket DIT protect the take.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="ivory" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Everything it does</div>
+      <h2>A cinema camera, not a filter.</h2>
+      <p>Trevinium Lens is a camera app first. The lenses are part of how you shoot, not something you add afterward.</p>
+    </div>
+
+    <div class="groups">
+      <div class="group reveal" style="--c:var(--gold)"><span class="num">01</span><span class="tag">LENSES</span>
+        <h3>A virtual lens case</h3>
+        <p class="intro">Hot-swap the look the way you would change glass.</p>
+        <ul>
+          <li><b>Lens carousel.</b> A tray of lenses along the bottom of the screen, with the active lens ringed in gold.</li>
+          <li><b>One tap to switch.</b> The whole look changes, with no nested menus.</li>
+          <li><b>A private model per lens.</b> Each lens runs its own private neural model.</li>
+          <li><b>Room to grow.</b> More specialty lenses are planned after launch.</li>
+        </ul>
+      </div>
+      <div class="group reveal" style="--c:var(--gold-lo)"><span class="num">02</span><span class="tag">VIEWFINDER</span>
+        <h3>A cinematographer's viewfinder</h3>
+        <p class="intro">Everything you need to see, nothing you don't.</p>
+        <ul>
+          <li><b>Record tally and timecode</b> at the top of the frame.</li>
+          <li><b>Battery and storage</b> status always in view.</li>
+          <li><b>Aspect ratio frame guides</b> with a rule-of-thirds grid.</li>
+          <li><b>Exposure zebras</b> you can switch on and off, and live <b>audio meters</b>.</li>
+        </ul>
+      </div>
+      <div class="group reveal" style="--c:var(--gold-hi)"><span class="num">03</span><span class="tag">CAPTURE</span>
+        <h3>See it live. Save both.</h3>
+        <p class="intro">Real-time capture with two files per take.</p>
+        <ul>
+          <li><b>Lens-baked file.</b> Your take, with the lens look built in and ready to share.</li>
+          <li><b>Clean master.</b> An untouched copy of the same take, for when you want options later.</li>
+          <li><b>Real-time capture.</b> The lens look is live in the viewfinder while you shoot.</li>
+          <li><b>On supported devices,</b> both files can be ready the moment you stop recording.</li>
+        </ul>
+      </div>
+      <div class="group reveal" style="--c:var(--gold)"><span class="num">04</span><span class="tag">POCKET DIT</span>
+        <h3>Wireless backup that follows you</h3>
+        <p class="intro">Protect your footage without leaving the set.</p>
+        <ul>
+          <li><b>Automatic backup.</b> Finished takes are sent over a private local 5 GHz / Wi-Fi 6 connection.</li>
+          <li><b>To a nearby SSD or laptop,</b> with checksum verification.</li>
+          <li><b>Status on screen.</b> A Pocket DIT card shows the connection and transfer progress.</li>
+          <li><b>Optional cloud.</b> Bring your own cloud storage if you want online delivery.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVATE ============ -->
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Made for real productions</div>
+      <h2>Basements. Soundstages.<br><span class="gold-text">Airplane mode.</span></h2>
+    </div>
+    <div class="privacy reveal">
+      <div><b class="gold-text">100% offline</b><span>Runs from first frame to final wrap with no internet connection.</span></div>
+      <div><b class="gold-text">Real-time</b><span>See the lens look live in the viewfinder while you record.</span></div>
+      <div><b class="gold-text">Footage stays yours</b><span>Unreleased footage stays on your device and your own drives.</span></div>
+      <div><b class="gold-text">Pocket DIT</b><span>Verified wireless backup of finished takes to a nearby drive or laptop.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta ink">
+  <div class="wrap">
+    <img class="mark reveal" src="images/trevinium-mark.webp" alt="Trevinium gold T mark">
+    <div class="eyebrow reveal">In development</div>
+    <h2 class="reveal"><span class="gold-text">Coming to<br>Android and iPhone.</span></h2>
+    <p class="reveal">A professional cinema-lens camera, with a lens case in your pocket. TREVINIUM LENS is in development for Android and iPhone.</p>
+    <div class="stores reveal">
+        <div class="store"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3.5v17l14-8.5L5 3.5z" stroke="#F1D58C" stroke-width="1.6" stroke-linejoin="round"/></svg><div><small>In development</small><b>Android</b></div></div>
+        <div class="store"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#F1D58C" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="#F1D58C" stroke-width="1.6" stroke-linecap="round"/></svg><div><small>In development</small><b>iPhone</b></div></div>
+      </div>
+  </div>
+</section>
+
+<div class="endmark reveal"><img src="images/logo-full.webp" alt="TREVINIUM logo: the ornate gold T plaque above the word TREVINIUM"><div class="sub">LENS</div></div>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#top"><img src="images/trevinium-mark.webp" alt="" style="width:32px;height:32px"><span class="name gold-text" style="font-size:16px">TREVINIUM</span></a>
+      <div>© 2026 Treviño Solutions · <a href="https://trevinium.com">trevinium.com</a></div>
+    </div>
+    <div class="fine">
+      TREVINIUM LENS is in development. The screens and lens images shown are from the development build. Features, lenses and release dates may change before launch, and some features depend on each phone's hardware.
+      Android and Google Play are trademarks of Google LLC. iPhone and App Store are trademarks of Apple Inc. TREVINIUM and the Trevinium T mark are trademarks of Treviño Solutions.
+    </div>
+  </div>
+</footer>
+
+<!-- TREVINIUM family bar -->
+<style>
+.tv-family{position:relative;z-index:1;background:#0b0b0c;border-top:1px solid rgba(199,154,59,.35);padding:22px max(16px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 28px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.tv-family .tv-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#E9CE86;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.24em;font-size:15px}
+.tv-family .tv-brand img{width:40px;height:40px;border-radius:6px;box-shadow:0 0 0 1px rgba(199,154,59,.55)}
+.tv-family nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+.tv-family nav a{color:#d8cdb4;text-decoration:none;font-size:14px}
+.tv-family nav a:hover,.tv-family nav a[aria-current]{color:#F0DA9C}
+</style>
+<div class="tv-family">
+  <a class="tv-brand" href="https://trevinium.com/"><img src="images/trevinium-mark.webp" alt="TREVINIUM logo"><span>TREVINIUM</span></a>
+  <nav aria-label="More from Trevinium">
+    <a href="https://trevinium.com/">TREVINIUM Recorder</a>
+    <a href="/ScreenAndVideoToText/">Screen and Video to Text</a>
+    <a href="/TreviniumProfessionalEditor/">Trevinium Studio</a>
+    <a href="/TreviniumLens/" aria-current="page">Trevinium Lens</a>
+    <a href="/ConsciousScreenplay/">Conscious Screenplay</a>
+    <a href="/CutMaster/">The Cut Master</a>
+    <a href="/TreviniumVision/">Trevinium Vision</a>
+    <a href="https://johntrevinomfa.com/">John Treviño, MFA</a>
+  </nav>
+</div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
