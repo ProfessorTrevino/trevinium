@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREVINIUM Audio Recorder — Turn Your AirPods Into a Professional Mic</title>
+<meta name="description" content="TREVINIUM is a microphone recorder app that turns your AirPods into a wireless lav mic. Every take saves a 24 kHz raw file and an enhanced 48 kHz file. Coming January 2027 to Google Play and the App Store.">
+<meta property="og:title" content="TREVINIUM Audio Recorder — turn your AirPods into a professional mic">
+<meta property="og:description" content="No transmitter. No receiver. No cables. 24 kHz raw + 48 kHz enhanced on every take. Coming January 2027.">
+<meta property="og:url" content="https://trevinium.com/TreviniumAudioRecorder/">
+<link rel="canonical" href="https://trevinium.com/TreviniumAudioRecorder/">
+<meta property="og:image" content="https://trevinium.com/images/player/og-trevinium.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="/images/brand/favicon-128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,500&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --black:#0B0B0C; --black2:#151517;
+  --silver:#E7E5E0; --silver2:#DAD7D0; --card:#F5F4F0;
+  --ink:#121212; --ink-muted:#5E5A52; --paper-line:#CFCAC0;
+  --on-black:#F6F3EC; --on-black-muted:#A9A394; --black-line:#2A2A2D;
+  --gold:#C79A3B; --gold-hi:#F0DA9C; --gold-lo:#8A6420;
+  --gold-grad:linear-gradient(135deg,#8A6420 0%,#E9CE86 38%,#B98A2E 62%,#F3DFA6 100%);
+  --brushed:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.018) 1px 2px,rgba(255,255,255,0) 2px 4px);
+  --f-display:"Bodoni Moda","Didot","Times New Roman",serif;
+  --f-body:"Figtree","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--silver);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(32px,4.8vw,58px);font-weight:700}
+h3{font-size:22px;font-weight:700;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:104px}
+.dark{background:var(--black);color:var(--on-black)}
+.light{background:var(--brushed),linear-gradient(180deg,#ECEAE5 0%,#E2E0DA 100%);color:var(--ink)}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-muted)}
+.dark .label{color:var(--on-black-muted)}
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.sec-head{display:flex;flex-direction:column;gap:16px;max-width:40em;margin-bottom:48px}
+.sec-head p{color:var(--ink-muted)}
+.dark .sec-head p{color:var(--on-black-muted)}
+.dark .sec-head p.punch{color:var(--gold-hi);font-weight:600}
+.num{font-family:var(--f-body);font-weight:700;letter-spacing:0;font-variant-numeric:lining-nums}
+.rule{height:2px;width:72px;background:var(--gold-grad);border:0;margin:0}
+
+/* HERO */
+.hero{background:radial-gradient(900px 520px at 78% 12%,rgba(199,154,59,.20),transparent 60%),var(--black);color:var(--on-black);padding-block:0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold-grad)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:4px;box-shadow:0 0 0 1px rgba(199,154,59,.45)}
+.mark{font-family:var(--f-display);font-weight:800;letter-spacing:.32em;font-size:15px}
+.pill{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold-lo);padding:9px 16px;border-radius:999px;color:var(--gold-hi);white-space:nowrap}
+.wm-row{display:flex;align-items:center;gap:clamp(12px,2.6vw,32px);margin-top:24px}
+.wm-logo{flex:none;width:14%;height:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(199,154,59,.55),0 18px 40px rgba(0,0,0,.7),0 0 50px rgba(199,154,59,.18)}
+.wordmark{display:block;flex:1;min-width:0;width:100%;height:auto}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;margin-top:40px}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:18px}
+h1{font-size:clamp(32px,4.4vw,54px);font-weight:700;line-height:1.04}
+h1 i{font-style:italic;font-weight:500}
+.lead{font-size:clamp(18px,1.9vw,21px);color:var(--on-black-muted);max-width:33em;margin-top:22px}
+.specs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;border:1px solid var(--gold-lo);border-radius:999px;padding:6px 12px;color:var(--gold-hi);white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.store{display:flex;flex-direction:column;border:1px solid var(--gold-lo);background:rgba(199,154,59,.07);border-radius:12px;padding:12px 20px;flex:0 1 190px;min-width:0}
+.store small{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.store strong{font-family:var(--f-display);font-size:21px}
+.fine{font-size:14px;color:var(--on-black-muted);margin-top:16px}
+.hero-phone{justify-self:center;width:100%;max-width:260px;filter:drop-shadow(0 0 1px rgba(199,154,59,.6)) drop-shadow(0 40px 60px rgba(0,0,0,.85)) drop-shadow(0 0 60px rgba(199,154,59,.16))}
+
+/* contrast strip */
+.strip{display:grid;grid-template-columns:1fr 1fr}
+.strip>div{padding:64px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px;min-width:0}
+.strip .a{background:var(--brushed),var(--silver2);padding-left:max(16px,calc((100vw - 1120px)/2 + 16px))}
+.strip .b{background:var(--gold-grad);color:#0B0B0C;padding-right:max(16px,calc((100vw - 1120px)/2 + 16px))}
+.strip .label{color:inherit;opacity:.7}
+.strip p.big{font-family:var(--f-display);font-size:clamp(22px,2.7vw,34px);font-weight:700;line-height:1.14}
+
+/* the recorder pictures */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}
+.phones figure{margin:0;display:flex;flex-direction:column;gap:18px;min-width:0}
+.phones img{width:100%;max-width:300px;aspect-ratio:640/1232;object-fit:contain;object-position:center bottom;margin:0 auto;filter:drop-shadow(0 28px 36px rgba(40,30,10,.32))}
+.phones figcaption{display:flex;flex-direction:column;gap:6px;max-width:300px;margin:0 auto;width:100%}
+.phones figcaption .label{color:var(--gold-lo)}
+.phones figcaption p{color:var(--ink-muted);font-size:16px}
+
+/* proof */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--black2);border:1px solid var(--black-line);border-radius:18px;padding:22px;min-width:0}
+.panel.hot{border-color:var(--gold-lo)}
+.panel header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.panel h3{font-size:20px}
+.spec canvas{width:100%;height:240px;display:block;border-radius:8px;background:#0B0B0C}
+.panel .note{font-size:14px;color:var(--on-black-muted);margin-top:14px}
+.caption{font-family:var(--f-mono);font-size:12px;color:var(--on-black-muted);margin-top:16px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--paper-line);border-top:3px solid var(--gold);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{color:var(--ink-muted);font-size:16px}
+.card .label{color:var(--gold-lo)}
+.card.hot{background:var(--black);border-color:var(--black);border-top-color:var(--gold);color:var(--on-black)}
+.card.hot p{color:var(--on-black-muted)}
+.card.hot .label{color:var(--gold-hi)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.step p{color:var(--ink-muted)}
+
+/* the math */
+.price{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.price .big{font-family:var(--f-display);font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.02;margin-top:14px}
+.price ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-family:var(--f-mono);font-size:14px}
+.price li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--black-line);padding-bottom:10px}
+.price li span:last-child{color:var(--gold-hi);text-align:right}
+
+/* faq */
+details{border-top:1px solid var(--paper-line);padding:22px 0}
+details:last-of-type{border-bottom:1px solid var(--paper-line)}
+summary{font-family:var(--f-display);font-weight:700;font-size:24px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--gold-lo)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--ink-muted);margin-top:12px;max-width:44em}
+
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+/* more from Trevinium */
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.prod{display:flex;flex-direction:column;gap:10px;padding:28px;border:1px solid var(--black-line);border-top:3px solid var(--gold);border-radius:6px;background:var(--black2);text-decoration:none;color:var(--on-black);min-width:0;transition:border-color .2s,transform .2s}
+.prod:hover{border-color:var(--gold-lo);border-top-color:var(--gold);transform:translateY(-2px)}
+.prod .picon{width:72px;height:72px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3a301a,#14110b 62%,#0a0805);box-shadow:inset 0 0 0 1px rgba(217,172,69,.25);overflow:hidden;margin-bottom:6px}
+.prod .picon svg{width:52px;height:48px}
+.prod .picon img{width:100%;height:100%;object-fit:cover}
+.prod .picon.jt{font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:.04em;color:#E9CE86}
+.prod h3{font-size:28px}
+.prod.wide{grid-column:1/-1}
+.prod p{color:var(--on-black-muted)}
+.prod .go{margin-top:auto;padding-top:8px;font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;color:var(--gold-hi)}
+.about p{color:var(--on-black-muted)}
+footer{border-top:1px solid var(--black-line);margin-top:72px;padding-block:30px 40px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--on-black-muted)}
+footer .brand img{width:28px;height:28px}
+
+@media (max-width:860px){
+  .hero-grid,.pair,.price,.about,.more{grid-template-columns:1fr}
+  .grid,.steps{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip>div{padding:40px max(16px,env(safe-area-inset-left,0px))}
+  .strip .a,.strip .b{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .hero-phone{max-width:250px}
+  .store{flex:1 1 140px}
+  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding-bottom:12px;margin-inline:-16px;padding-inline:16px;-webkit-overflow-scrolling:touch}
+  .phones figure{flex:0 0 78%;scroll-snap-align:center}
+  .band{padding-block:72px}
+  .hero{padding-bottom:64px}
+}
+@media (max-width:600px){nav .brand{display:none}nav .pill{margin-left:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="in">
+    <nav>
+      <a class="brand" href="/"><img src="/images/brand/trevinium-mark.webp" alt="TREVINIUM logo"><span class="mark gold-text">TREVINIUM</span></a>
+      <span class="pill">Coming January 2027</span>
+    </nav>
+
+    <div class="wm-row">
+    <img class="wm-logo" src="/images/brand/trevinium-mark-320.webp" width="320" height="328" alt="TREVINIUM logo">
+    <svg class="wordmark" viewBox="0 0 1000 190" role="img" aria-label="TREVINIUM">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8A6420"/><stop offset=".38" stop-color="#E9CE86"/>
+          <stop offset=".62" stop-color="#B98A2E"/><stop offset="1" stop-color="#F3DFA6"/>
+        </linearGradient>
+      </defs>
+      <text x="500" y="140" text-anchor="middle" fill="url(#g)" font-family="Bodoni Moda, Didot, serif" font-weight="800" font-size="150" letter-spacing="14" textLength="960" lengthAdjust="spacing">TREVINIUM</text>
+    </svg>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Bluetooth Microphone Pack</p>
+        <h1>The app that turns your AirPods into a <i class="gold-text">professional mic.</i></h1>
+        <p class="lead">No transmitter. No receiver. No cables. Press record, and every take saves twice: your 24&nbsp;kHz original, untouched, and a full 48&nbsp;kHz file built out around it.</p>
+        <div class="specs"><span class="chip">24 kHz RAW</span><span class="chip">48 kHz ENHANCED</span><span class="chip">TIMECODE</span></div>
+        <div class="badges">
+          <div class="store"><small>Coming to</small><strong>App Store</strong></div>
+          <div class="store"><small>Coming to</small><strong>Google Play</strong></div>
+        </div>
+        <p class="fine">Tested with AirPods 4. Records locally, no internet needed.</p>
+      </div>
+      <img class="hero-phone" src="/images/player/phone-recording.webp" width="640" height="1232" alt="The TREVINIUM recorder on a phone: VU meter, running timecode, lock switch and lit record button">
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="a">
+    <span class="label">Everyone else</span>
+    <p class="big"><span class="num">8</span> or <span class="num">16</span>&nbsp;kHz in a <span class="num">48</span>&nbsp;kHz box.</p>
+  </div>
+  <div class="b">
+    <span class="label">TREVINIUM</span>
+    <p class="big"><span class="num">24</span>&nbsp;kHz from your AirPods, untouched, built out to a full, true <span class="num">48</span>&nbsp;kHz file.</p>
+  </div>
+</div>
+
+<section class="band light" id="recorder">
+  <div class="in">
+    <div class="sec-head">
+      <span class="label">The recorder</span>
+      <h2>Built like the gear on set.</h2>
+      <hr class="rule">
+      <p>A metal recorder panel with a real VU meter, a timecode display, a lock switch and a big red record button.</p>
+    </div>
+    <div class="phones">
+      <figure>
+        <img src="/images/player/phone-recording.webp" width="640" height="1232" loading="lazy" alt="Recording: the record button is lit and the timecode is running">
+        <figcaption><span class="label">Recording</span><p>The record button lights up, the timecode runs and the take length counts beside it.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="/images/player/phone-idle.webp" width="640" height="1232" loading="lazy" alt="Standing by: the display shows 24k raw plus 48k and which AirPod is the mic">
+        <figcaption><span class="label">Standing by</span><p>The display shows what will be saved and which AirPod is the mic.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="/images/player/phone-settings.webp" width="640" height="1110" loading="lazy" alt="Settings: lav mode, microphone select, save folder and files to record">
+        <figcaption><span class="label">Settings</span><p>Lav mode, microphone select, save folder and files to record, all in one place.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="proof">
+  <div class="in">
+    <div class="sec-head">
+      <span class="label">Raw vs enhanced</span>
+      <h2>Not a bigger box. <span class="gold-text">A better file.</span></h2>
+      <p>Most Bluetooth recorders get 8 or 16&nbsp;kHz from your earbuds, the same sound as a phone call. Then they save it in a 48&nbsp;kHz file and call it 48&nbsp;kHz.</p>
+      <p>TREVINIUM pulls 24&nbsp;kHz from your AirPods, the most they can send. Your recording stays exactly as it was captured: every word, every breath, untouched. We only reconstruct what Bluetooth left out, building a full 48&nbsp;kHz file around your original sound.</p>
+      <p class="punch">Not AI. Not upsampled. Your audio, at professional quality, ready to drop into any editing software.</p>
+    </div>
+    <div class="pair">
+      <div class="panel">
+        <header><h3>Raw <span class="num">24</span> kHz</h3><span class="label">Untouched</span></header>
+        <div class="spec"><canvas id="c1" aria-label="Raw 24 kHz file"></canvas></div>
+        <p class="note">Exactly what the AirPods delivered. Your safety copy.</p>
+      </div>
+      <div class="panel hot">
+        <header><h3 class="gold-text">Enhanced <span class="num">48</span> kHz</h3><span class="label">Built out</span></header>
+        <div class="spec"><canvas id="c2" aria-label="Enhanced 48 kHz file"></canvas></div>
+        <p class="note">Your original sound, built out to a full 48&nbsp;kHz file.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="features">
+  <div class="in">
+    <div class="sec-head">
+      <span class="label">What you get</span>
+      <h2>Built for the way you shoot.</h2>
+      <hr class="rule">
+    </div>
+    <div class="grid">
+      <div class="card hot"><span class="label">Raw + Enhanced</span><h3>Two files per take</h3><p>A 24&nbsp;kHz raw file, untouched, and an enhanced 48&nbsp;kHz file, saved together.</p></div>
+      <div class="card"><span class="label">Lav Mode</span><h3>A wireless lav you already own</h3><p>Turns your AirPod into a wireless lav mic. On Android, ear detection and noise control are switched off for each take.</p></div>
+      <div class="card"><span class="label">Timecode</span><h3>Time of day, stamped in</h3><p>Every take carries timecode with take length beside it, so multiple phones line up in the edit.</p></div>
+      <div class="card"><span class="label">Lock</span><h3>No accidental stops</h3><p>Flip the lock and the take keeps rolling, even with the screen off.</p></div>
+      <div class="card"><span class="label">Meter</span><h3>VU meter and LCD</h3><p>Set levels and check recording status at a glance.</p></div>
+      <div class="card"><span class="label">Offline</span><h3>Fully local</h3><p>Everything records on the phone. No account, no internet, no upload.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="how" style="padding-top:0">
+  <div class="in">
+    <div class="sec-head"><span class="label">How it works</span><h2>Three steps. No gear.</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Connect</h3><p>Pair your AirPods with your phone.</p></div>
+      <div class="step"><h3>Record</h3><p>Press record and flip the lock. The phone does all the recording.</p></div>
+      <div class="step"><h3>Edit</h3><p>Pull the raw and enhanced files into your editor. Timecode is already in each take.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="math">
+  <div class="in price">
+    <div>
+      <span class="label">The math</span>
+      <p class="big">A wireless lav system costs hundreds. <span class="gold-text">You already own the mic.</span></p>
+    </div>
+    <ul>
+      <li><span>Transmitter</span><span>not needed</span></li>
+      <li><span>Receiver</span><span>not needed</span></li>
+      <li><span>Cables</span><span>not needed</span></li>
+      <li><span>Your AirPods</span><span>already in your pocket</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band light" id="faq">
+  <div class="in">
+    <div class="sec-head"><span class="label">Questions</span><h2>Straight answers.</h2></div>
+    <details open><summary><span>Is the <span class="num">48</span> kHz file just upsampled?</span></summary><p>No. It is enhanced, not just upsampled like other apps that only put ordinary Bluetooth audio in a bigger 48&nbsp;kHz container. Your original sound is never touched: every take also saves your 24&nbsp;kHz raw file, untouched, so you can compare the two and use whichever you prefer.</p></details>
+    <details><summary>Which AirPods does it work with?</summary><p>TREVINIUM is tested with AirPods 4. We will list other models here as they are tested.</p></details>
+    <details><summary>Does it need internet?</summary><p>No. Everything records on your phone, and your recordings stay there.</p></details>
+    <details><summary>Where do my files go?</summary><p>To Documents/TreviniumRecordings, or any folder you choose in Settings.</p></details>
+    <details><summary>Can I sync several phones?</summary><p>Each take is stamped with time-of-day timecode, which lets you line up multiple phones in your editor.</p></details>
+    <details><summary>When can I get it?</summary><p>January 2027, on Google Play and the App Store. The iPhone version needs iOS 26.</p></details>
+  </div>
+</section>
+
+<section class="band dark" id="more" style="padding-bottom:0">
+  <div class="in">
+    <div class="sec-head"><span class="label">More from Trevinium</span><h2>More to <span class="gold-text">discover.</span></h2></div>
+    <div class="more">
+      <a class="prod" href="/TreviniumProfessionalEditor/">
+        <span class="picon"><img src="/TreviniumProfessionalEditor/images/studio-mark.webp" alt=""></span>
+        <span class="label">Android · iPhone · 2027</span>
+        <h3>Trevinium Studio</h3>
+        <p>A pro video editor on your phone. No subscription.</p>
+        <span class="go">See the page &rarr;</span>
+      </a>
+      <a class="prod" href="/TreviniumLens/">
+        <span class="picon"><img src="/TreviniumLens/images/card-thumb.webp" alt=""></span>
+        <span class="label">Android · iPhone · In development</span>
+        <h3>Trevinium Lens</h3>
+        <p>Professional Lenses. A cinema-lens camera app for your phone.</p>
+        <span class="go">See the page &rarr;</span>
+      </a>
+      <a class="prod" href="/ConsciousScreenplay/">
+        <span class="picon"><svg viewBox="20 18 68 64" aria-hidden="true"><path d="M27,54C36,40.5 45,35 54,35C63,35 72,40.5 81,54C72,67.5 63,73 54,73C45,73 36,67.5 27,54Z" fill="none" stroke="#D9AC45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path fill="#D9AC45" fill-rule="evenodd" d="M40.8,54a13.2,13.2 0 1,0 26.4,0a13.2,13.2 0 1,0 -26.4,0ZM51.5,47a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0ZM58.16,51.84a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0ZM55.61,59.66a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0ZM47.39,59.66a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0ZM44.84,51.84a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0ZM52.1,54a1.9,1.9 0 1,0 3.8,0a1.9,1.9 0 1,0 -3.8,0Z"/><path d="M54,24.5L54,29.5M41.5,27.6L43.4,32.2M66.5,27.6L64.6,32.2" stroke="#D9AC45" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="label">Windows · Mac · Feb 14, 2027</span>
+        <h3>Conscious Screenplay</h3>
+        <p>Talk to the characters in your script.</p>
+        <span class="go">See the page &rarr;</span>
+      </a>
+      <a class="prod" href="/CutMaster/">
+        <span class="picon"><img src="/CutMaster/assets/icon.png" alt=""></span>
+        <span class="label">iPhone · Android · Apr 1, 2027</span>
+        <h3>The Cut Master</h3>
+        <p>The scene is shot. The cut is yours.</p>
+        <span class="go">See the page &rarr;</span>
+      </a>
+      <a class="prod" href="/TreviniumVision/">
+        <span class="picon"><img src="/TreviniumVision/images/trevinium-mark.webp" alt=""></span>
+        <span class="label">Android · iPhone · Coming soon</span>
+        <h3>Trevinium Vision</h3>
+        <p>See the invisible. Twelve detectors, one app.</p>
+        <span class="go">See the page &rarr;</span>
+      </a>
+      <a class="prod" href="/ScreenAndVideoToText/">
+        <span class="picon"><img src="/ScreenAndVideoToText/images/app-icon.webp" alt=""></span>
+        <span class="label">Android · Coming soon</span>
+        <h3>Screen and Video to Text</h3>
+        <p>If you can see it or hear it, you can copy it. Two floating buttons, fully offline.</p>
+        <span class="go">See the page &rarr;</span>
+      </a>
+      <a class="prod" href="https://johntrevinomfa.com/">
+        <span class="picon jt">JT</span>
+        <span class="label">Filmmaker · Educator</span>
+        <h3>John Treviño, MFA</h3>
+        <p>The filmmaker behind Trevinium.</p>
+        <span class="go">johntrevinomfa.com &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="about" style="padding-bottom:0">
+  <div class="in">
+    <div class="about">
+      <div><span class="label">About</span><h2 style="margin-top:14px">Made by a <span class="gold-text">filmmaker.</span></h2></div>
+      <p>TREVINIUM comes from Professor John Treviño, MFA, a filmmaker and educator in South Texas, for student and independent filmmakers who need clean dialogue without a gear budget.</p>
+    </div>
+    <footer>
+      <a class="brand" href="#top"><img src="/images/brand/trevinium-mark.webp" alt=""><span>&copy; 2026 TREVINIUM</span></a>
+    </footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  function rnd(seed){var x=Math.sin(seed*12.9898)*43758.5453;return x-Math.floor(x)}
+  function draw(id, enhanced){
+    var c=document.getElementById(id), dpr=window.devicePixelRatio||1;
+    var w=c.clientWidth, h=c.clientHeight; if(!w) return;
+    c.width=w*dpr; c.height=h*dpr;
+    var g=c.getContext('2d'); g.scale(dpr,dpr);
+    g.fillStyle='#0B0B0C'; g.fillRect(0,0,w,h);
+    var cols=Math.max(60,Math.floor(w/5)), rows=96, cw=w/cols, rh=h/rows;
+    for(var x=0;x<cols;x++){
+      var env=Math.max(0,Math.sin(x*.21)*.5+Math.sin(x*.067+1)*.5+.1);
+      env=Math.min(1,env*1.2);
+      for(var y=0;y<rows;y++){
+        var f=y/rows*24;
+        var harm=f<9?.55+.45*Math.cos(f*6.4+x*.05):.8;
+        var a=env*Math.exp(-f/6.5)*harm*(.75+.25*rnd(x*131+y));
+        var roll=1/(1+Math.exp((f-11.6)*2.2));
+        if(enhanced){
+          var ext=env*.34*Math.exp(-(f-11)/10)*(.6+.4*rnd(x*57+y*3));
+          a=a*roll+(f>10.5?ext*(1-roll):0);
+        } else { a=a*roll; }
+        if(a<.02) continue;
+        g.fillStyle=a>.55?'#F0DA9C':(a>.25?'#D8B25A':'#A97D2C');
+        g.globalAlpha=Math.min(1,a*1.7);
+        g.fillRect(x*cw,h-(y+1)*rh,cw+.5,rh+.5);
+      }
+    }
+    g.globalAlpha=1;
+  }
+  function all(){draw('c1',false);draw('c2',true)}
+  all();
+  window.addEventListener('resize',all);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
+})();
+</script>
+</body>
+</html>
